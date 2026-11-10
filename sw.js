@@ -1,8 +1,20 @@
 ﻿/* Heritage PWA ? offline shell + image runtime cache + status events */
-const CACHE_VERSION = "hx-pwa-v20260922-writer3";
+const CACHE_VERSION = "hx-pwa-v20261110-pause1";
 const RUNTIME_CACHE = "hx-pwa-runtime-images-v4";
 const OFFLINE_FALLBACK = "./landing.html";
 const MAX_RUNTIME_IMAGES = 640;
+/** Temporary: serve white blank for all navigations. Set false + redeploy to restore. */
+const SITE_PAUSED = true;
+const PAUSE_WHITE_HTML =
+  "<!DOCTYPE html><html lang=\"ko\"><head>" +
+  "<meta charset=\"utf-8\">" +
+  "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+  "<meta name=\"robots\" content=\"noindex,nofollow,noarchive\">" +
+  "<meta http-equiv=\"Cache-Control\" content=\"no-cache, no-store, must-revalidate\">" +
+  "<title></title>" +
+  "<style>html,body{margin:0;padding:0;background:#fff!important;min-height:100%;height:100%}</style>" +
+  "</head><body></body></html>";
+
 
 const PRECACHE = [
   "./",
@@ -311,6 +323,21 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+
+  if (SITE_PAUSED && req.mode === "navigate") {
+    event.respondWith(
+      Promise.resolve(
+        new Response(PAUSE_WHITE_HTML, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+          },
+        })
+      )
+    );
+    return;
+  }
 
   if (url.origin !== self.location.origin) {
     if (isApiHost(url.hostname)) return;

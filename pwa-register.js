@@ -1,10 +1,10 @@
 ﻿(() => {
   "use strict";
 
-  const APP_BUILD = "20260922-writer3";
-  const APP_VERSION = "v1.12.52";
+  const APP_BUILD = "20261110-pause1";
+  const APP_VERSION = "v1.12.53";
   const RELEASE_NOTES = [
-    "최종검수 브랜드 카테고리 버튼이 다시 해당 글만 보여요"
+    "일시정지 — 흰 화면만 표시"
   ];
   const BUILD_KEY = "hx.pwa.build";
   const ACTIVATED_KEY = "hx.pwa.activatedBuild";

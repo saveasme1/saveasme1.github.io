@@ -1,10 +1,10 @@
 {
-  "build": "20260922-writer3",
+  "build": "20261110-pause1",
   "minInstallBuild": "20260809-gbcal31",
-  "appVersion": "v1.12.52",
-  "deployedAt": "2026-09-22T09:37:33.294Z",
-  "note": "fix: infer missing shipping category from title so brand cat filters work",
+  "appVersion": "v1.12.53",
+  "deployedAt": "2026-11-10T09:25:00.000Z",
+  "note": "Temporary site pause: white blank only on hand-made.kr",
   "notes": [
-    "최종검수 브랜드 카테고리 버튼이 다시 해당 글만 보여요"
+    "일시정지 — 흰 화면만 표시"
   ]
 }

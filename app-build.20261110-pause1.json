@@ -1,0 +1,10 @@
+{
+  "build": "20261110-pause1",
+  "minInstallBuild": "20260809-gbcal31",
+  "appVersion": "v1.12.53",
+  "deployedAt": "2026-11-10T09:25:00.000Z",
+  "note": "Temporary site pause: white blank only on hand-made.kr",
+  "notes": [
+    "일시정지 — 흰 화면만 표시"
+  ]
+}

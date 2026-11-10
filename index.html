@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script src="./site-pause.js?v=20261110pause1"></script>
+
   <script>
     (function () {
       var KEY = "hx.pwa.forceNuke.20260922-writer3";
@@ -64,8 +66,8 @@
 <script>
 (function () {
   // Stay on / with no query params.
-  // Root = Kakao friend-add (main-content). Boards live at /landing.html.
-  var path = "./main-content.html";
+  // TEMP pause: white blank. Restore: path = "./main-content.html"
+  var path = "./blank-pause.html";
 
   fetch(path, { cache: "no-store", credentials: "omit" })
     .then(function (r) {
