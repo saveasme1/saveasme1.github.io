@@ -1,0 +1,15 @@
+/* Category navigation and grouped project gallery */
+.gallery-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px 0 8px;border-top:1px solid var(--line)}
+.gallery-categories a{display:flex;flex-direction:column;gap:4px;padding:15px 18px;border:1px solid var(--line);border-radius:4px;background:var(--paper);transition:border-color .2s,background .2s}
+.gallery-categories a:hover,.gallery-categories a:focus-visible{border-color:var(--blue);background:#e9eeff}
+.gallery-categories span{font:750 18px/1.3 Pretendard,sans-serif;letter-spacing:-.035em}
+.gallery-categories small,.gallery-count{font:650 13px/1.4 Pretendard,sans-serif;color:var(--muted)}
+.gallery-group{margin-top:clamp(42px,6vw,90px);scroll-margin-top:95px}
+.gallery-group-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.gallery-group-heading .gallery-kicker{font:750 12px/1.3 Pretendard,sans-serif;letter-spacing:.1em;color:var(--blue);margin:0 0 7px}
+.gallery-group-heading h2{font:780 clamp(27px,3.4vw,44px)/1.2 Pretendard,sans-serif;letter-spacing:-.05em;margin:0}
+.gallery-group-heading p:not(.gallery-kicker){color:var(--muted);margin:6px 0 0;font-size:15px}
+.gallery-count{white-space:nowrap}
+.grouped-gallery .product-item h3{margin:8px 0 0;font:750 clamp(19px,1.8vw,27px)/1.3 Pretendard,sans-serif;letter-spacing:-.045em}
+.product-image-page{background:#fff}
+@media(max-width:680px){.gallery-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-categories a{padding:12px}.gallery-group-heading{align-items:start}.gallery-count{padding-top:4px}.gallery-group{scroll-margin-top:75px}}

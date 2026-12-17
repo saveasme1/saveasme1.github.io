@@ -1,0 +1,2103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="카페24 커스텀 제품용 고객 디자인 에디터와 주문·제작 데이터 관리, MakerBridge">
+  <title>MakerBridge | 커스텀 제품 디자인 에디터</title>
+  <style>
+    :root{color-scheme:light}
+    html{scroll-behavior:smooth}
+    body{margin:0;padding:0;background:#fff}
+    #mbPdRoot{
+      --ink:#101828;--mute:#667085;--line:#e4e7ec;--bg:#f8fafc;--card:#fff;
+      --blue:#1f6fff;--cyan:#2de2fb;--navy:#0b1320;--soft:#eef4ff;--good:#067647;
+      box-sizing:border-box;width:100%;max-width:1080px;margin:0 auto;padding:24px 0 0;
+      color:var(--ink);background:#fff;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+      line-height:1.65;-webkit-font-smoothing:antialiased
+    }
+    #mbPdRoot *,#mbPdRoot *::before,#mbPdRoot *::after{box-sizing:border-box}
+    #mbPdRoot img{display:block;max-width:100%;height:auto;border:0}
+    #mbPdRoot button,#mbPdRoot a,#mbPdRoot input{font:inherit}
+    #mbPdRoot button{touch-action:manipulation}
+    #mbPdRoot a:focus-visible,#mbPdRoot button:focus-visible,#mbPdRoot summary:focus-visible,#mbPdRoot input:focus-visible{
+      outline:3px solid #93c5fd;outline-offset:3px
+    }
+    #mbPdRoot .mb-sec{padding:78px 24px 0;scroll-margin-top:88px}
+    #mbPdRoot .mb-sec__head{max-width:700px;margin:0 auto 28px;text-align:center}
+    #mbPdRoot .mb-eyebrow{display:inline-block;margin-bottom:8px;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.06em}
+    #mbPdRoot h2{margin:0 0 10px;font-size:clamp(23px,3.5vw,32px);line-height:1.3;letter-spacing:-.035em}
+    #mbPdRoot .mb-sec__desc{margin:0;color:var(--mute);font-size:15px;line-height:1.75}
+    #mbPdRoot .mb-gradient-text{
+      color:var(--cyan);background:linear-gradient(100deg,#fff 0%,#88efff 34%,#70a5ff 100%);
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+    }
+    #mbPdRoot .mb-hero{
+      position:relative;overflow:hidden;margin:0 18px;padding:66px 34px 58px;border-radius:26px;text-align:center;color:#fff;
+      background:
+        radial-gradient(80% 72% at 88% 4%,rgba(45,226,251,.22),transparent 56%),
+        radial-gradient(74% 66% at 4% 100%,rgba(31,111,255,.32),transparent 56%),
+        linear-gradient(160deg,#070d18 0%,#0b1320 48%,#132441 100%)
+    }
+    #mbPdRoot .mb-hero::after{
+      content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+      background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);
+      background-size:34px 34px;mask-image:linear-gradient(to bottom,transparent,black 35%,transparent)
+    }
+    #mbPdRoot .mb-hero>*{position:relative;z-index:1}
+    #mbPdRoot .mb-hero__logo{width:102px;height:102px;margin:0 auto 18px;padding:9px;border-radius:26px;background:#000;box-shadow:0 16px 42px rgba(0,60,180,.4)}
+    #mbPdRoot .mb-hero__logo img{width:100%;height:100%;object-fit:contain}
+    #mbPdRoot .mb-hero__label{
+      display:inline-flex;align-items:center;min-height:30px;margin-bottom:16px;padding:5px 12px;border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700;color:rgba(255,255,255,.92)
+    }
+    #mbPdRoot .mb-hero h1{max-width:820px;margin:0 auto 18px;font-size:clamp(30px,5.6vw,52px);font-weight:850;line-height:1.16;letter-spacing:-.052em}
+    #mbPdRoot .mb-hero__lead{max-width:640px;margin:0 auto;color:rgba(255,255,255,.82);font-size:16px;line-height:1.8}
+    #mbPdRoot .mb-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px auto 0}
+    #mbPdRoot .mb-badges span{padding:7px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;font-weight:700}
+    #mbPdRoot .mb-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+    #mbPdRoot .mb-btn{
+      display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 20px;border:1px solid transparent;border-radius:12px;
+      font-size:14px;font-weight:800;text-decoration:none;transition:transform .16s,box-shadow .16s,background .16s
+    }
+    #mbPdRoot .mb-btn:hover{transform:translateY(-1px)}
+    #mbPdRoot .mb-btn--primary{color:#07111f;background:linear-gradient(135deg,#8ef4ff,#fff);box-shadow:0 10px 28px rgba(45,226,251,.2)}
+    #mbPdRoot .mb-btn--secondary{color:#fff;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.08)}
+    #mbPdRoot .mb-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    #mbPdRoot .mb-summary{
+      position:relative;overflow:hidden;min-height:226px;padding:18px 16px;border:1px solid var(--line);border-radius:18px;background:#fff;
+      box-shadow:0 8px 24px rgba(16,24,40,.05)
+    }
+    #mbPdRoot .mb-summary h3{margin:14px 0 5px;font-size:15px;line-height:1.4;letter-spacing:-.02em}
+    #mbPdRoot .mb-summary p{margin:0;color:var(--mute);font-size:12.5px;line-height:1.6}
+    #mbPdRoot .mb-mini{position:relative;height:82px;border:1px solid #dce6f7;border-radius:13px;background:linear-gradient(180deg,#f8fbff,#edf4ff);overflow:hidden}
+    #mbPdRoot .mb-mini__cursor{position:absolute;width:18px;height:22px;filter:drop-shadow(0 2px 2px rgba(15,23,42,.22));z-index:4}
+    #mbPdRoot .mb-mini__cursor::before{content:"";display:block;width:0;height:0;border-top:18px solid #101828;border-right:11px solid transparent;transform:rotate(-15deg)}
+    #mbPdRoot .mb-mini__btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 11px;border-radius:7px;background:#101828;color:#fff;font-size:10px;font-weight:800}
+    #mbPdRoot .mb-mini--editor::before{content:"T";position:absolute;left:16px;top:20px;width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid #b2ccff;display:grid;place-items:center;color:var(--blue);font-weight:900}
+    #mbPdRoot .mb-mini--editor::after{content:"고객 문구";position:absolute;left:58px;top:28px;color:#344054;font-size:11px;font-weight:800}
+    #mbPdRoot .mb-mini--setting .zone{position:absolute;left:23px;top:15px;width:110px;height:52px;border:2px dashed #3bc223;border-radius:9px}
+    #mbPdRoot .mb-mini--setting .cut{position:absolute;left:15px;top:9px;width:126px;height:64px;border:2px dashed #ff3b3b;border-radius:11px}
+    #mbPdRoot .mb-mini--order .node{position:absolute;top:27px;padding:5px 7px;border:1px solid #b2ccff;border-radius:7px;background:#fff;color:#344054;font-size:9px;font-weight:800}
+    #mbPdRoot .mb-mini--order .a{left:9px}#mbPdRoot .mb-mini--order .b{right:9px}
+    #mbPdRoot .mb-mini--order .line{position:absolute;left:61px;right:61px;top:40px;height:2px;background:#b2ccff}
+    #mbPdRoot .mb-mini--order .dot{position:absolute;left:61px;top:36px;width:10px;height:10px;border-radius:50%;background:var(--blue);animation:mbFlowDot 2.4s ease-in-out infinite}
+    #mbPdRoot .mb-mini--data .row{display:grid;grid-template-columns:52px 1fr;gap:6px;margin:8px 10px 0;font-size:9px;color:#667085}
+    #mbPdRoot .mb-mini--data .row b{color:#344054}.mb-mini--data .ok{color:#067647!important}
+    #mbPdRoot .mb-summary:nth-child(1) .mb-mini__cursor{animation:mbMiniClick 3s ease-in-out infinite}
+    #mbPdRoot .mb-mini__cursor{display:none}
+    #mbPdRoot .mb-summary:nth-child(2) .cut{animation:mbGuidePulse 3s ease-in-out infinite}
+    @keyframes mbMiniClick{0%,20%{left:18%;top:10%;opacity:0}40%,70%{left:55%;top:48%;opacity:1}54%{transform:scale(.82)}100%{left:55%;top:48%;opacity:0}}
+    @keyframes mbGuidePulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,59,.25)}50%{box-shadow:0 0 0 8px rgba(255,59,59,0)}}
+    @keyframes mbFlowDot{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(74px);opacity:0}}
+    #mbPdRoot .mb-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    #mbPdRoot .mb-compare article{padding:22px 20px;border:1px solid var(--line);border-radius:20px;background:#fff}
+    #mbPdRoot .mb-compare .before{background:#fff9f8;border-color:#f2c8c3}
+    #mbPdRoot .mb-compare .after{background:#f3faf7;border-color:#a6e3cb}
+    #mbPdRoot .mb-compare h3{margin:0 0 14px;font-size:17px}
+    #mbPdRoot .mb-check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+    #mbPdRoot .mb-check-list li{position:relative;padding-left:27px;color:#475467;font-size:14px}
+    #mbPdRoot .mb-check-list li::before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:#e4e7ec}
+    #mbPdRoot .after .mb-check-list li::before{background:#d1fadf}
+    #mbPdRoot .after .mb-check-list li::after{content:"✓";position:absolute;left:4px;top:-1px;color:#067647;font-size:13px;font-weight:900}
+    #mbPdRoot .mb-flow-card{position:relative;display:grid;grid-template-columns:minmax(250px,.84fr) minmax(0,1.25fr);gap:18px;margin-bottom:18px;padding:20px;border:1px solid var(--line);border-radius:23px;background:var(--bg)}
+    #mbPdRoot .mb-flow-copy{padding:4px}
+    #mbPdRoot .mb-flow-copy .no{display:inline-grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;font-size:12px;font-weight:900}
+    #mbPdRoot .mb-flow-copy h3{margin:0 0 8px;font-size:20px;line-height:1.38;letter-spacing:-.03em}
+    #mbPdRoot .mb-flow-copy p{margin:0 0 12px;color:var(--mute);font-size:14px}
+    #mbPdRoot .mb-flow-copy ul{margin:0;padding-left:18px;color:#475467;font-size:13px}
+    #mbPdRoot .mb-flow-copy li{margin:5px 0}
+    #mbPdRoot .mb-live{min-width:0;border:1px solid var(--line);border-radius:17px;background:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(16,24,40,.07)}
+    #mbPdRoot .mb-live__head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:9px 12px;border-bottom:1px solid var(--line);background:#fbfcfe;font-size:12px;font-weight:800}
+    #mbPdRoot .mb-live__head span{color:var(--mute);font-size:10.5px;font-weight:600}
+    #mbPdRoot .mb-live__body{padding:0}
+
+    /* 05 사용방법 짧은 가이드영상 데모 */
+    #mbPdRoot .mb-howto-tour{position:relative;min-height:360px;border:1px solid #d0d5dd;border-radius:14px;background:#eef2f6;overflow:hidden}
+    #mbPdRoot .mb-howto-tour .mb-split-demo{min-height:360px;align-items:stretch;grid-template-columns:1.08fr .92fr}
+    #mbPdRoot .mb-howto-tour .mb-split-pane{min-height:360px;background:#fff;min-width:0}
+    #mbPdRoot .mb-howto-tour .mb-split-pane__body{position:relative;padding:10px;overflow:visible;background:#f4f6f8}
+    #mbPdRoot .mb-howto-admin{
+      position:relative;z-index:1;width:100%;max-width:100%;box-sizing:border-box;
+      padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e4e7ec;
+      transform-origin:top center;transition:transform .5s ease,box-shadow .35s
+    }
+    #mbPdRoot .mb-howto-tour[data-step="guide"] .mb-howto-admin,
+    #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-admin{
+      transform:scale(1.04);box-shadow:0 12px 26px rgba(15,23,42,.16),0 0 0 2px #93c5fd;background:#fff;z-index:3
+    }
+    #mbPdRoot .mb-howto-admin .page-title{margin:0 0 2px;font-size:13px;font-weight:800}
+    #mbPdRoot .mb-howto-admin .page-desc{margin:0 0 8px;color:#667085;font-size:9.5px;line-height:1.4}
+    #mbPdRoot .mb-howto-section{padding:8px;border:1px solid #d0d5dd;border-radius:9px;background:#fff}
+    #mbPdRoot .mb-howto-section__head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+    #mbPdRoot .mb-howto-section__title{margin:0;font-size:12px;font-weight:800}
+    #mbPdRoot .mb-howto-section__title.is-pulse,
+    #mbPdRoot .mb-howto-drag.is-pulse,
+    #mbPdRoot .mb-howto-zone.is-pulse{
+      outline:2px solid #2563eb;outline-offset:2px;border-radius:6px;
+      box-shadow:0 0 0 4px rgba(37,99,235,.18)
+    }
+    #mbPdRoot .mb-howto-q{
+      width:16px;height:16px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;
+      color:#64748b;font-size:10px;font-weight:800;line-height:14px;text-align:center
+    }
+    #mbPdRoot .mb-howto-btn{
+      appearance:none;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;
+      font-size:10px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;cursor:default
+    }
+    #mbPdRoot .mb-howto-btn.is-press{transform:scale(.96);background:#dbeafe}
+    #mbPdRoot .mb-howto-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px}
+    #mbPdRoot .mb-howto-fields label{display:grid;gap:2px;min-width:0;font-size:9px;color:#667085;font-weight:700}
+    #mbPdRoot .mb-howto-fields input{
+      width:100%;min-width:0;box-sizing:border-box;height:26px;border:1px solid #d0d5dd;border-radius:6px;
+      padding:0 7px;background:#f8fafc;font-size:10px;color:#101828
+    }
+    #mbPdRoot .mb-howto-drag{
+      margin-top:7px;display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;
+      border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:9.5px;font-weight:800
+    }
+    #mbPdRoot .mb-howto-preview{
+      position:relative;height:100%;min-height:300px;border-radius:10px;border:1px solid #d0d5dd;
+      background:linear-gradient(180deg,#f8fafc,#eef2f7);overflow:hidden
+    }
+    #mbPdRoot .mb-howto-preview__bar{
+      display:flex;align-items:center;justify-content:space-between;padding:7px 9px;
+      border-bottom:1px solid #e4e7ec;background:#fff;font-size:10px;font-weight:800;color:#101828
+    }
+    #mbPdRoot .mb-howto-preview__bar span{color:#667085;font-weight:600;font-size:9px}
+    #mbPdRoot .mb-howto-canvas{
+      position:absolute;left:50%;top:54%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);
+      border-radius:10px;background:#fff;box-shadow:0 10px 24px rgba(15,23,42,.14);border:1px solid #e4e7ec;overflow:hidden
+    }
+    #mbPdRoot .mb-howto-canvas img{
+      display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none
+    }
+    /* 키링 아크릴 본체(사각면) 기준 — 볼체인 제외 */
+    #mbPdRoot .mb-howto-zone{
+      position:absolute;left:46%;top:52%;width:8%;height:8%;
+      border:2px dashed #2563eb;background:rgba(37,99,235,.14);border-radius:10px;
+      transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),opacity .25s;
+      opacity:.35;box-sizing:border-box
+    }
+    #mbPdRoot .mb-howto-tour[data-step="guide"] .mb-howto-zone,
+    #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-zone{opacity:1}
+    #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-zone{
+      left:26%;top:33%;width:48%;height:48%
+    }
+    #mbPdRoot .mb-howto-zone::before,
+    #mbPdRoot .mb-howto-zone::after{
+      content:"";position:absolute;left:50%;top:50%;background:#2563eb
+    }
+    #mbPdRoot .mb-howto-zone::before{width:1px;height:70%;transform:translate(-50%,-50%)}
+    #mbPdRoot .mb-howto-zone::after{width:70%;height:1px;transform:translate(-50%,-50%)}
+    #mbPdRoot .mb-howto-loupe{
+      position:absolute;width:18px;height:18px;border-radius:999px;border:2px solid #fff;
+      box-shadow:0 3px 8px rgba(15,23,42,.28);background:rgba(37,99,235,.35);opacity:0;transition:opacity .3s
+    }
+    #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-loupe{opacity:1}
+    #mbPdRoot .mb-howto-loupe--tl{left:-7px;top:-7px}
+    #mbPdRoot .mb-howto-loupe--br{right:-7px;bottom:-7px;left:auto;top:auto}
+    #mbPdRoot .mb-howto-banner{
+      position:absolute;left:10px;bottom:10px;top:auto;z-index:8;display:none;align-items:flex-start;gap:8px;
+      max-width:min(260px,92%);padding:9px 11px;border-radius:11px;
+      background:rgba(15,23,42,.94);color:#fff;box-shadow:0 12px 28px rgba(15,23,42,.35)
+    }
+    #mbPdRoot .mb-howto-tour[data-step="guide"] .mb-howto-banner,
+    #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-banner{display:flex}
+    #mbPdRoot .mb-howto-banner__step{flex:0 0 auto;font-size:10px;font-weight:800;color:#fbbf24;padding-top:1px}
+    #mbPdRoot .mb-howto-banner__title{font-size:11.5px;font-weight:700;line-height:1.4}
+    #mbPdRoot .mb-howto-tour .mb-demo-pointer{position:absolute;z-index:12;transition:left .28s,top .28s,opacity .2s}
+    #mbPdRoot .mb-howto-tour[data-step="guide"] .mb-howto-right,
+    #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-right{box-shadow:inset 0 0 0 2px rgba(37,99,235,.18)}
+    @media (max-width:700px){
+      #mbPdRoot .mb-howto-tour,#mbPdRoot .mb-howto-tour .mb-split-demo,#mbPdRoot .mb-howto-tour .mb-split-pane{min-height:0}
+      #mbPdRoot .mb-howto-tour .mb-split-demo{grid-template-columns:1fr}
+      #mbPdRoot .mb-howto-preview{min-height:240px}
+      #mbPdRoot .mb-howto-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+      #mbPdRoot .mb-howto-tour[data-step="guide"] .mb-howto-admin,
+      #mbPdRoot .mb-howto-tour[data-step="preview"] .mb-howto-admin{transform:scale(1.02)}
+    }
+
+
+    /* 06 기능 스위치 ↔ 실시간 미리보기 */
+    #mbPdRoot .mb-switch-tour{position:relative;min-height:320px;border:1px solid #d0d5dd;border-radius:14px;background:#eef2f6;overflow:hidden}
+    #mbPdRoot .mb-switch-tour .mb-split-demo{min-height:320px;align-items:stretch;grid-template-columns:1fr 1.05fr}
+    #mbPdRoot .mb-switch-tour .mb-split-pane{min-height:320px;min-width:0;background:#fff}
+    #mbPdRoot .mb-switch-tour .mb-split-pane__body{padding:10px;background:#f4f6f8;overflow:hidden}
+    #mbPdRoot .mb-switch-admin{
+      padding:10px;border:1px solid #e4e7ec;border-radius:10px;background:#fff
+    }
+    #mbPdRoot .mb-switch-admin .page-title{margin:0 0 2px;font-size:13px;font-weight:800}
+    #mbPdRoot .mb-switch-admin .page-desc{margin:0 0 10px;color:#667085;font-size:9.5px;line-height:1.4}
+    #mbPdRoot .mb-switch-list{display:grid;gap:7px}
+    #mbPdRoot .mb-switch-row{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:9px 10px;border:1px solid #e4e7ec;border-radius:10px;background:#f8fafc;
+      transition:border-color .25s,box-shadow .25s,background .25s
+    }
+    #mbPdRoot .mb-switch-row.is-focus{
+      border-color:#93c5fd;background:#eff6ff;
+      box-shadow:0 0 0 3px rgba(37,99,235,.14)
+    }
+    #mbPdRoot .mb-switch-row__meta{min-width:0}
+    #mbPdRoot .mb-switch-row__name{display:block;font-size:12px;font-weight:800;color:#101828}
+    #mbPdRoot .mb-switch-row__hint{display:block;margin-top:2px;font-size:9.5px;color:#667085}
+    #mbPdRoot .mb-switch{
+      position:relative;flex:0 0 auto;width:42px;height:24px
+    }
+    #mbPdRoot .mb-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:default}
+    #mbPdRoot .mb-switch__track{
+      display:block;width:42px;height:24px;border-radius:999px;background:#cbd5e1;
+      transition:background .22s
+    }
+    #mbPdRoot .mb-switch__thumb{
+      position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:999px;
+      background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.25);transition:transform .22s
+    }
+    #mbPdRoot .mb-switch.is-on .mb-switch__track{background:#2563eb}
+    #mbPdRoot .mb-switch.is-on .mb-switch__thumb{transform:translateX(18px)}
+    #mbPdRoot .mb-switch-preview{
+      position:relative;height:100%;min-height:300px;border:1px solid #d0d5dd;border-radius:10px;
+      background:#fff;overflow:hidden;display:flex;flex-direction:column
+    }
+    #mbPdRoot .mb-switch-preview__bar{
+      display:flex;align-items:center;justify-content:space-between;padding:7px 9px;
+      border-bottom:1px solid #e4e7ec;background:#f8fafc;font-size:10px;font-weight:800
+    }
+    #mbPdRoot .mb-switch-preview__bar span{color:#667085;font-weight:600;font-size:9px}
+    #mbPdRoot .mb-switch-tour .mb-editor-real{
+      flex:1;min-height:0;display:flex;flex-direction:column;border:0;border-radius:0;background:#f3f4f6
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-head{flex:0 0 auto}
+    #mbPdRoot .mb-switch-tour .mb-editor-head-tools{
+      display:flex;align-items:flex-end;gap:2px;flex-wrap:nowrap;overflow-x:auto;
+      padding:6px 6px 8px;background:#fff;border-bottom:1px solid #e5e7eb;
+      scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-head-tools::-webkit-scrollbar{display:none;width:0;height:0}
+    #mbPdRoot .mb-switch-tour .mb-editor-head-divider{
+      flex:0 0 1px;align-self:stretch;width:1px;margin:4px 3px;background:#e5e7eb
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn{
+      appearance:none;border:0;background:transparent;display:inline-flex;flex:0 0 46px;
+      flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 3px;
+      color:#374151;cursor:default;transition:opacity .28s,transform .28s,max-width .28s,margin .28s,padding .28s;
+      max-width:60px
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn__icon{
+      display:flex;align-items:center;justify-content:center;width:28px;height:28px;
+      border:1px solid #e5e7eb;border-radius:8px;background:#fff
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn__icon svg{display:block;width:18px;height:18px}
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn__label{
+      font-size:8.5px;font-weight:600;line-height:1.1;white-space:nowrap;color:#6b7280
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn.is-on .mb-editor-icon-btn__icon,
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn.is-pulse .mb-editor-icon-btn__icon{
+      border-color:#60a5fa;background:#eff6ff;color:#1d4ed8;box-shadow:0 0 0 3px rgba(37,99,235,.16)
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-icon-btn.is-off{
+      opacity:0;transform:scale(.7);max-width:0;margin:0;padding:0;overflow:hidden;pointer-events:none
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-workspace{
+      position:relative;flex:1;min-height:180px;
+      background:linear-gradient(#eef2f6 1px,transparent 1px),linear-gradient(90deg,#eef2f6 1px,transparent 1px) #f8fafc;
+      background-size:22px 22px
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-canvas-stack{
+      position:absolute;left:50%;top:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);
+      border-radius:10px;border:1px solid #e4e7ec;background:#fff;
+      box-shadow:0 8px 18px rgba(15,23,42,.12);overflow:hidden
+    }
+    #mbPdRoot .mb-switch-tour .mb-editor-canvas-stack img{
+      display:block;width:100%;height:100%;object-fit:contain
+    }
+    #mbPdRoot .mb-switch-tour > .mb-demo-pointer,
+    #mbPdRoot .mb-switch-tour .mb-split-demo > .mb-demo-pointer{z-index:12}
+    @media (max-width:700px){
+      #mbPdRoot .mb-switch-tour .mb-split-demo{grid-template-columns:1fr;min-height:0}
+      #mbPdRoot .mb-switch-tour .mb-split-pane{min-height:0}
+      #mbPdRoot .mb-switch-preview{min-height:260px}
+      #mbPdRoot .mb-switch-tour .mb-editor-icon-btn{flex-basis:40px}
+    }
+
+    #mbPdRoot .mb-guide-callout{display:flex;align-items:flex-start;gap:9px;min-height:58px;margin-top:10px;padding:10px 12px;border:1px solid #b2ccff;border-radius:11px;background:#f3f7ff}
+    #mbPdRoot .mb-guide-callout .step{flex:0 0 auto;padding:2px 6px;border-radius:999px;background:#1f6fff;color:#fff;font-size:9px;font-weight:900}
+    #mbPdRoot .mb-guide-callout strong{display:block;font-size:12px}.mb-guide-callout p{margin:2px 0 0!important;font-size:11px!important;color:#667085!important}
+    #mbPdRoot .mb-admin-mock{position:relative;display:grid;grid-template-columns:130px 1fr;min-height:290px;border:1px solid #d0d5dd;border-radius:12px;overflow:hidden;background:#f8fafc}
+    #mbPdRoot .mb-admin-nav{padding:12px 9px;background:#101828;color:#d0d5dd}
+    #mbPdRoot .mb-admin-nav b{display:block;margin-bottom:12px;color:#fff;font-size:11px}
+    #mbPdRoot .mb-admin-nav span{display:block;margin:3px 0;padding:7px 8px;border-radius:7px;font-size:9.5px}
+    #mbPdRoot .mb-admin-nav .is-active{background:#1f6fff;color:#fff}
+    #mbPdRoot .mb-admin-main{padding:12px;min-width:0}
+    #mbPdRoot .mb-admin-main h4{margin:0 0 10px;font-size:12px}
+    #mbPdRoot .mb-form-row{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px;margin-bottom:7px;font-size:9.5px;color:#667085}
+    #mbPdRoot .mb-input{min-width:0;padding:7px 8px;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:#344054;font-weight:700}
+    #mbPdRoot .mb-zone-preview{position:relative;height:106px;margin-top:9px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;overflow:hidden}
+    #mbPdRoot .mb-zone-preview .product,#mbPdRoot .mb-zone-preview .cut,#mbPdRoot .mb-zone-preview .safe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:9px}
+    #mbPdRoot .mb-zone-preview .product{width:160px;height:82px;border:1px solid #1f6fff}
+    #mbPdRoot .mb-zone-preview .cut{width:143px;height:68px;border:2px dashed #ff3b3b}
+    #mbPdRoot .mb-zone-preview .safe{width:119px;height:48px;border:2px dashed #3bc223}
+    #mbPdRoot .mb-save{float:right;margin-top:8px;padding:6px 10px;border:0;border-radius:7px;background:#101828;color:#fff;font-size:9.5px;font-weight:800}
+    #mbPdRoot .mb-editor-mock{position:relative;border:1px solid #d0d5dd;border-radius:12px;background:#f3f4f6;overflow:hidden}
+    #mbPdRoot .mb-editor-toolbar{display:flex;gap:7px;overflow-x:auto;padding:9px;border-bottom:1px solid #d0d5dd;background:#fff;scrollbar-width:thin}
+    #mbPdRoot .mb-tool{
+      flex:0 0 auto;width:52px;min-height:54px;padding:5px 3px;border:1px solid transparent;border-radius:10px;background:#fff;color:#344054;cursor:pointer;text-align:center
+    }
+    #mbPdRoot .mb-tool:hover,#mbPdRoot .mb-tool.is-on{border-color:#7aa2ff;background:#eef4ff;color:var(--blue);box-shadow:0 0 0 3px rgba(31,111,255,.1)}
+    #mbPdRoot .mb-tool svg{display:block;width:21px;height:21px;margin:0 auto 3px}
+    #mbPdRoot .mb-tool span{display:block;font-size:9px;font-weight:750;white-space:nowrap}
+    #mbPdRoot .mb-editor-stage{position:relative;height:210px;background:#eef0f3}
+    #mbPdRoot .mb-canvas{
+      position:absolute;left:50%;top:50%;width:252px;height:150px;transform:translate(-50%,-50%);border:1px solid #d1d5db;border-radius:4px;background-color:#fff;
+      background-image:linear-gradient(#e8edf3 1px,transparent 1px),linear-gradient(90deg,#e8edf3 1px,transparent 1px);background-size:28px 28px;box-shadow:0 8px 22px rgba(15,23,42,.1)
+    }
+    #mbPdRoot .mb-canvas::before{content:"";position:absolute;inset:7px;border:2px dashed #ff3b3b;border-radius:13px}
+    #mbPdRoot .mb-canvas::after{content:"";position:absolute;inset:20px;border:2px dashed #3bc223;border-radius:10px}
+    #mbPdRoot .mb-object{position:absolute;left:50%;top:50%;z-index:3;width:68px;height:48px;transform:translate(-50%,-50%);border-radius:8px;background:linear-gradient(145deg,#60a5fa,#2563eb);box-shadow:0 8px 16px rgba(37,99,235,.28);transition:all .42s ease}
+    #mbPdRoot .mb-object::after{content:"MB";display:grid;place-items:center;height:100%;color:#fff;font-size:13px;font-weight:900}
+    #mbPdRoot .mb-object.is-left{left:21%}.mb-object.is-center-x{left:50%}.mb-object.is-right{left:79%}
+    #mbPdRoot .mb-object.is-top{top:27%}.mb-object.is-center-y{top:50%}.mb-object.is-bottom{top:73%}
+    #mbPdRoot .mb-object.is-flip-h{transform:translate(-50%,-50%) scaleX(-1)}.mb-object.is-flip-v{transform:translate(-50%,-50%) scaleY(-1)}
+    #mbPdRoot .mb-object.is-front{transform:translate(-50%,-50%) scale(1.12);z-index:5}.mb-object.is-back{transform:translate(-50%,-50%) scale(.82);opacity:.58;z-index:1}
+    #mbPdRoot .mb-object.is-delete{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+    #mbPdRoot .mb-object.is-text::after{content:"텍스트";font-size:12px}.mb-object.is-image::after{content:"이미지"}
+    #mbPdRoot .mb-object.is-effect{box-shadow:0 0 0 4px rgba(245,158,11,.45),0 8px 16px rgba(37,99,235,.28)}
+    #mbPdRoot .mb-editor-caption{display:flex;align-items:flex-start;gap:8px;min-height:68px;padding:10px 12px;border-top:1px solid #d0d5dd;background:#fff}
+    #mbPdRoot .mb-editor-caption b{font-size:11px;color:var(--blue)}#mbPdRoot .mb-editor-caption p{margin:0;font-size:11px;color:#667085}
+    #mbPdRoot .mb-tool-index{flex:0 0 auto;padding:2px 6px;border-radius:999px;background:#1f6fff;color:#fff!important;font-size:9px!important}
+    #mbPdRoot .mb-order-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:7px;align-items:center}
+    #mbPdRoot .mb-order-flow .step{min-height:82px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fff}
+    #mbPdRoot .mb-order-flow strong{display:block;font-size:11px}.mb-order-flow span{font-size:9.5px;color:#667085}.mb-order-flow .arrow{color:var(--blue);font-weight:900}
+    #mbPdRoot .mb-order-flow .step{animation:mbOrderStep 6s ease-in-out infinite}.mb-order-flow .step:nth-child(3){animation-delay:2s}.mb-order-flow .step:nth-child(5){animation-delay:4s}
+    @keyframes mbOrderStep{0%,100%{border-color:#e4e7ec;box-shadow:none}14%,32%{border-color:#7aa2ff;box-shadow:0 0 0 4px rgba(31,111,255,.1)}}
+    #mbPdRoot .mb-order-table{width:100%;margin-top:10px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:9.5px}
+    #mbPdRoot .mb-order-table th,#mbPdRoot .mb-order-table td{padding:7px;border-bottom:1px solid var(--line);text-align:left}.mb-order-table th{background:#f8fafc;color:#667085}.mb-order-table tr:last-child td{border:0}
+    #mbPdRoot .mb-status{display:inline-flex;padding:3px 6px;border-radius:999px;font-size:9px;font-weight:900}.mb-status--good{background:#d1fadf;color:#067647}.mb-status--wait{background:#f2f4f7;color:#667085}
+    #mbPdRoot .mb-style-mock{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #mbPdRoot .mb-style-panel{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe}
+    #mbPdRoot .mb-style-panel h4{margin:0 0 10px;font-size:11px}.mb-style-panel label{display:block;margin:7px 0;font-size:9.5px;color:#667085}
+    #mbPdRoot .mb-style-panel input{width:100%;margin-top:3px;padding:7px;border:1px solid #d0d5dd;border-radius:7px;background:#fff}
+    #mbPdRoot .mb-cta-preview{display:grid;place-items:center;min-height:164px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+    #mbPdRoot .mb-edit-preview{min-width:170px;min-height:44px;padding:10px 16px;border:1px solid #101828;border-radius:8px;background:#101828;color:#fff;font-size:12px;font-weight:800;transition:.25s}
+    /* 실제 상점 어드민·스토어프론트·편집기 코드의 클래스/규격을 판매 페이지 안에 격리해 재현 */
+    #mbPdRoot .mb-demo-viewport{position:relative;min-height:0;overflow:visible;border:0;border-radius:0;background:transparent;overflow-anchor:none}
+    #mbPdRoot .mb-demo-pointer{position:absolute;z-index:20;width:24px;height:30px;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 2px rgba(15,23,42,.32))}
+    #mbPdRoot .mb-demo-pointer svg{display:block;width:100%;height:100%}
+    #mbPdRoot .mb-demo-ripple{display:none!important}
+    #mbPdRoot .mb-real-admin{position:absolute;inset:0;padding:14px;background:#f4f6f8;transition:opacity .3s,transform .3s}
+    #mbPdRoot .mb-real-admin .page-title{margin:0 0 4px;font-size:17px}
+    #mbPdRoot .mb-real-admin .page-desc{margin:0 0 10px;color:#667085;font-size:9.5px;line-height:1.5}
+    #mbPdRoot .mb-real-admin .toolbar{display:flex;gap:6px;margin-bottom:8px}
+    #mbPdRoot .mb-real-admin .btn,#mbPdRoot .mb-real-admin button.btn{
+      appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid #111827;border-radius:8px;
+      background:#111827;color:#fff;text-decoration:none;font-size:10px;font-weight:700;cursor:pointer
+    }
+    #mbPdRoot .mb-real-admin .btn.secondary{border-color:#d0d5dd;background:#fff;color:#344054}
+    #mbPdRoot .mb-real-admin .btn.small{padding:5px 8px;font-size:9.5px}
+    #mbPdRoot .mb-real-admin .card{border:1px solid #e5e7eb;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    #mbPdRoot .mb-real-admin .card-body{padding:0}.mb-real-admin .table-wrap{overflow:hidden}
+    #mbPdRoot .mb-real-admin .stat-note{color:#6b7280;font-size:8.5px;line-height:1.4}
+    #mbPdRoot .mb-real-admin .notice{margin-bottom:8px;padding:8px 10px;border-radius:8px;background:#dcfce7;color:#166534;font-size:9.5px;font-weight:700;opacity:0;transform:translateY(-4px);transition:.25s}
+    #mbPdRoot .mb-real-admin .notice.is-on{opacity:1;transform:none}
+    #mbPdRoot .mb-real-admin table.data-table{width:100%;border-collapse:collapse}
+    #mbPdRoot .mb-real-admin table.data-table th,#mbPdRoot .mb-real-admin table.data-table td{padding:8px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:9px;vertical-align:middle}
+    #mbPdRoot .mb-real-admin table.data-table th{background:#f8fafc;color:#475467;font-weight:700}
+    #mbPdRoot .mb-real-admin select{max-width:92px;padding:5px;border:1px solid #d0d5dd;border-radius:7px;background:#fff;font-size:9px}
+    #mbPdRoot .mb-real-admin form{display:flex;gap:5px;align-items:center}
+    #mbPdRoot .badge{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:999px;font-size:8.5px;font-weight:800;white-space:nowrap;line-height:1.2;max-width:none}
+    #mbPdRoot .badge.done{background:#dcfce7;color:#166534}.mb-pd .badge.wait{background:#fef3c7;color:#92400e}.mb-pd .badge.work{background:#dbeafe;color:#1e40af}
+    #mbPdRoot .mb-real-admin .btn,#mbPdRoot .mb-real-admin button.btn,#mbPdRoot .mb-real-admin a.btn{white-space:nowrap}
+    #mbPdRoot .mb-real-admin table.data-table td{white-space:nowrap}
+    #mbPdRoot .mb-real-admin table.data-table td:first-child{white-space:normal}
+    #mbPdRoot .mb-split-demo{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;min-height:0;position:relative}
+    #mbPdRoot .mb-split-demo > .mb-demo-pointer{position:absolute;z-index:30}
+    #mbPdRoot .mb-split-pane{position:relative;min-width:0;border:1px solid #d0d5dd;border-radius:11px;background:#fff;overflow:visible;display:flex;flex-direction:column}
+    #mbPdRoot .mb-split-pane__label{flex:0 0 auto;padding:6px 10px;background:#101828;color:#fff;font-size:10px;font-weight:800;letter-spacing:.02em}
+    #mbPdRoot .mb-split-pane__label--front{background:#1f6fff}
+    #mbPdRoot .mb-split-pane__body{flex:0 0 auto;min-height:0;overflow:visible;position:relative}
+    #mbPdRoot .mb-real-admin{position:relative;inset:auto;padding:10px;background:#f4f6f8;opacity:1!important;transform:none!important}
+    #mbPdRoot .mb-storefront-result{position:relative;inset:auto;padding:12px;background:#fff;opacity:1;transform:none;pointer-events:auto}
+    #mbPdRoot .mb-product-detail-real{display:grid;grid-template-columns:1fr;gap:0;height:auto;background:#fff}
+    #mbPdRoot .mb-product-photo{position:relative;aspect-ratio:1;max-height:220px;min-height:0;overflow:hidden;background:#f7f7f7;border:1px solid #ececec}
+    #mbPdRoot .mb-product-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+    #mbPdRoot .mb-connect-tour .mb-product-photo{max-height:160px}
+    #mbPdRoot .mb-product-order{padding:10px 2px 0}
+    #mbPdRoot .mb-product-order h4{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:-.02em;color:#111}
+    #mbPdRoot .mb-product-order .mb-c24-price{display:flex;align-items:baseline;gap:2px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #eee}
+    #mbPdRoot .mb-product-order .mb-c24-price .sale{font-size:16px;font-weight:800;color:#111;letter-spacing:-.03em}
+    #mbPdRoot .mb-product-order .mb-c24-price .won{font-size:12px;font-weight:600;color:#111}
+    #mbPdRoot .mb-product-order .mb-c24-price .ref{margin-left:6px;font-size:11px;color:#999;text-decoration:line-through}
+    #mbPdRoot .mb-c24-option{width:100%;border-collapse:collapse;margin:0 0 8px}
+    #mbPdRoot .mb-c24-option th{width:52px;padding:7px 6px 7px 0;vertical-align:middle;text-align:left;font-size:11px;font-weight:500;color:#666;white-space:nowrap}
+    #mbPdRoot .mb-c24-option td{padding:7px 0;vertical-align:middle}
+    #mbPdRoot .mb-c24-option select{
+      display:block;width:100%;height:32px;padding:0 28px 0 10px;border:1px solid #d4d4d4;border-radius:0;
+      background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center;
+      background-size:10px;color:#333;font-size:12px;font-family:inherit;appearance:none;-webkit-appearance:none;cursor:pointer
+    }
+    #mbPdRoot .mb-c24-option select:focus{outline:1px solid #111;outline-offset:-1px;border-color:#111}
+    #mbPdRoot .mb-c24-qty{display:flex;align-items:center;gap:0;width:92px;height:32px;border:1px solid #d4d4d4;background:#fff}
+    #mbPdRoot .mb-c24-qty button{flex:0 0 28px;height:100%;border:0;background:#fafafa;color:#333;font-size:14px;line-height:1;cursor:pointer}
+    #mbPdRoot .mb-c24-qty button+button{border-left:1px solid #d4d4d4}
+    #mbPdRoot .mb-c24-qty span{flex:1;text-align:center;font-size:12px;font-weight:600;color:#111}
+    #mbPdRoot .mb-editor-root{--mb-cta-bg:#111827;--mb-cta-bg-done:#059669;--mb-cta-color:#fff;--mb-cta-border:#d1d5db;--mb-cta-radius:8px;--mb-cta-main-height:48px;--mb-cta-font-size:12px}
+    #mbPdRoot .mb-editor-cta-slot{width:100%;margin:0;padding:0}
+    #mbPdRoot .mb-editor-cta-slot--main{margin:12px 0 28px!important}
+    #mbPdRoot .mb-editor-cta{appearance:none;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 16px;border:1px solid #111827;border-radius:8px;background:#111827;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:box-shadow .25s,opacity .25s}
+    #mbPdRoot .mb-editor-cta--main{flex-direction:column;gap:2px}.mb-pd .mb-editor-cta__sub{display:none;font-size:9px}.mb-pd .mb-editor-cta.is-done{background:#059669;border-color:#059669}.mb-pd .mb-editor-cta.is-done .mb-editor-cta__sub{display:block}
+    #mbPdRoot .mb-editor-cta.is-pulse{animation:mbCtaPulse 1s ease-in-out infinite}
+    @keyframes mbCtaPulse{0%,100%{box-shadow:0 0 0 0 rgba(31,111,255,.35)}50%{box-shadow:0 0 0 8px rgba(31,111,255,0)}}
+    #mbPdRoot .mb-buy-row{display:grid;grid-template-columns:1fr 1.35fr;gap:6px;margin-top:4px}
+    #mbPdRoot .mb-buy-row button{min-height:42px;border:1px solid #111;border-radius:0;background:#fff;color:#111;font-size:12px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
+    #mbPdRoot .mb-buy-row .buy{background:#111;color:#fff}
+    #mbPdRoot .mb-connect-tour .mb-demo-pointer{transition:left .25s,top .25s,opacity .2s}
+    #mbPdRoot .mb-connect-cta-root:empty{display:none}
+    #mbPdRoot .mb-connect-cta-root:not(:empty){display:block;margin:12px 0 16px}
+    #mbPdRoot .mb-connect-cta-root .mb-editor-cta-slot--main{margin:0!important}
+    #mbPdRoot .mb-connect-cta-slot{
+      display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 16px;
+      border:1.5px dashed #c5ccd6;border-radius:8px;background:#fff;color:#b0b7c3;font-size:12px;font-weight:600;
+      box-sizing:border-box
+    }
+    #mbPdRoot .mb-connect-cta-root .mb-editor-cta{animation:mbCtaAppear .5s ease-out,mbCtaPulse 1s ease-in-out .5s infinite}
+    @keyframes mbCtaAppear{0%{opacity:0;transform:translateY(10px) scale(.94)}100%{opacity:1;transform:none}}
+    #mbPdRoot .mb-connect-tour .mb-split-pane:first-child{position:relative}
+    #mbPdRoot .mb-connect-tour[data-step="right"] .mb-split-pane:first-child .mb-split-pane__body::after{
+      content:"";position:absolute;inset:0;z-index:8;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);pointer-events:none
+    }
+    #mbPdRoot .mb-connect-tour[data-step="right"] .mb-split-pane:first-child .mb-split-pane__body{filter:saturate(.7)}
+    #mbPdRoot .mb-connect-tour[data-step="right"] .mb-split-pane:last-child{box-shadow:0 0 0 2px rgba(31,111,255,.35)}
+    #mbPdRoot .mb-editor-real{position:relative;border:1px solid #d0d5dd;border-radius:12px;background:#f3f4f6;overflow:hidden;container-type:inline-size}
+    #mbPdRoot .mb-editor-real .mb-editor-head{display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #e5e7eb}
+    #mbPdRoot .mb-editor-real .mb-editor-head-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+    #mbPdRoot .mb-editor-real .mb-editor-head-title-slot{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+    #mbPdRoot .mb-editor-real .mb-editor-head-bar-center{display:none}
+    #mbPdRoot .mb-editor-real .mb-editor-head-bar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}
+    #mbPdRoot .mb-editor-real .mb-editor-head-guide-toggle{appearance:none;padding:5px 10px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#374151;font-size:12px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;flex-shrink:0;width:auto;min-width:0}
+    #mbPdRoot .mb-editor-real .mb-editor-head-save{appearance:none;border:0;border-radius:6px;background:#111827;color:#fff;padding:8px 14px;font-size:13px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap}
+    #mbPdRoot .mb-editor-real .mb-editor-head-tools{display:flex;align-items:flex-start;gap:3px;overflow-x:auto;scrollbar-width:thin}
+    #mbPdRoot .mb-editor-real .mb-editor-head-group{display:flex;gap:2px}
+    #mbPdRoot .mb-editor-real .mb-editor-head-divider{width:1px;min-height:38px;background:#e5e7eb}
+    #mbPdRoot .mb-editor-real .mb-editor-icon-btn{appearance:none;border:0;background:transparent;display:inline-flex;flex:0 0 44px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px 4px;color:#374151;cursor:pointer}
+    #mbPdRoot .mb-editor-real .mb-editor-icon-btn__icon{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #e5e7eb;border-radius:8px;background:#fff}
+    #mbPdRoot .mb-editor-real .mb-editor-icon-btn__icon svg{display:block;width:18px;height:18px}
+    #mbPdRoot .mb-editor-real .mb-editor-icon-btn__label{font-size:9px;font-weight:500;line-height:1.1;white-space:nowrap;color:#6b7280}
+    #mbPdRoot .mb-editor-real .mb-editor-icon-btn.is-on .mb-editor-icon-btn__icon{border-color:#60a5fa;background:#eff6ff;color:#1d4ed8;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+    #mbPdRoot .mb-editor-real .mb-editor-workspace{position:relative;height:236px;background:#e5e7eb;overflow:hidden}
+    #mbPdRoot .mb-editor-real .mb-editor-canvas-stack{position:absolute;left:50%;top:50%;width:280px;height:170px;transform:translate(-50%,-50%);background:#fff;box-shadow:0 5px 18px rgba(15,23,42,.14)}
+    #mbPdRoot .mb-editor-real .mb-editor-canvas-stack::before{content:"";position:absolute;inset:8px;border:2px dashed #ef4444;border-radius:16px}
+    #mbPdRoot .mb-editor-real .mb-editor-canvas-stack::after{content:"";position:absolute;inset:23px;border:2px dashed #22c55e;border-radius:12px}
+    #mbPdRoot .mb-editor-real .mb-demo-art{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:56px;transform:translate(-50%,-50%);border:1px solid #2563eb;background:#dbeafe;transition:.38s}
+    #mbPdRoot .mb-editor-real .mb-demo-art::before{content:"MakerBridge";display:grid;place-items:center;height:100%;color:#1d4ed8;font-size:10px;font-weight:800}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-left{left:24%}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-center-x{left:50%}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-right{left:76%}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-top{top:29%}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-center-y{top:50%}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-bottom{top:71%}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-flip-h{transform:translate(-50%,-50%) scaleX(-1)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-flip-v{transform:translate(-50%,-50%) scaleY(-1)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-front{box-shadow:9px 9px 0 #94a3b8;z-index:4}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-back{box-shadow:-9px -9px 0 #94a3b8;z-index:1}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-delete{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-text::before{content:"고객 문구"}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-image::before{content:"고객 이미지"}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-effect{border:2px dashed #ef4444;box-shadow:0 0 0 8px rgba(239,68,68,.1)}
+    #mbPdRoot .mb-editor-real .mb-editor-guide-caption{display:flex;align-items:flex-start;gap:8px;min-height:64px;padding:9px 11px;border-top:1px solid #e5e7eb;background:#fff;font-size:10px}
+    #mbPdRoot .mb-editor-real .mb-editor-guide-caption b{color:#1d4ed8}
+    #mbPdRoot .mb-editor-real .mb-editor-guide-caption p{margin:2px 0 0;color:#667085;font-size:10px}
+    #mbPdRoot .mb-tool-index{display:inline-flex;flex:0 0 52px;width:52px;min-width:52px;height:24px;align-items:center;justify-content:center;padding:0;border-radius:999px;white-space:nowrap;line-height:1;background:#1f6fff;color:#fff!important;font-size:9px!important}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-empty{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-font::before{content:"메이커브릿지";font-family:Georgia,"Times New Roman",serif;font-size:12px}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-font-size{width:124px;height:76px}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-font-size::before{content:"큰 제목";font-size:20px}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-ai{border-radius:44% 56% 51% 49%;background:linear-gradient(135deg,#fbbf24,#f97316);border:0;box-shadow:0 0 0 5px #fff,0 8px 18px rgba(15,23,42,.18)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-ai::before{content:"누끼 완료";color:#fff}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-clipart{border:0;background:#fff0f5}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-clipart::before{content:"★";font-size:34px;color:#f43f5e}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-signature{width:140px;height:42px;border-color:#94a3b8;background:#fff}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-signature::before{content:"서명 ＿＿＿＿";font-family:cursive;color:#111827}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-foil{width:auto;min-width:132px;height:56px;border:0;background:transparent;box-shadow:none}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-foil::before{
+      content:"MakerBridge";font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:56px;
+      background-image:linear-gradient(135deg,#fff7a8,#ffd400 45%,#f2b900);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+      filter:drop-shadow(0 1px 0 rgba(180,120,0,.35))
+    }
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-foil-silver::before{background-image:linear-gradient(135deg,#fff,#c8c8c8 45%,#8a8a8a);filter:drop-shadow(0 1px 0 rgba(90,90,90,.35))}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-foil-copper::before{background-image:linear-gradient(135deg,#ffe8c8,#cd7f32 45%,#8b4513);filter:drop-shadow(0 1px 0 rgba(120,60,20,.35))}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-transfer{width:160px;height:48px;border:1px solid #e5e7eb;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-transfer::before{
+      content:"1234 · 5678";font-family:"Courier New",Courier,monospace;font-size:16px;font-weight:700;letter-spacing:.18em;color:#c9a227;
+      text-shadow:0 0 1px rgba(201,162,39,.55)
+    }
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-transfer-silver::before{color:#a8a8a8;text-shadow:0 0 1px rgba(120,120,120,.5)}
+    #mbPdRoot .mb-editor-real .mb-demo-art.is-transfer-black::before{color:#1a1a1a;text-shadow:none}
+    #mbPdRoot .mb-foil-swatches{display:flex;gap:5px;margin-top:6px}
+    #mbPdRoot .mb-foil-swatch{flex:1;min-height:28px;border:1px solid #e5e7eb;border-radius:7px;font-size:8px;font-weight:800;color:#111827}
+    #mbPdRoot .mb-foil-swatch--gold{background:linear-gradient(135deg,#fff7a8,#ffd400,#f2b900)}
+    #mbPdRoot .mb-foil-swatch--silver{background:linear-gradient(135deg,#fff,#c8c8c8,#8a8a8a)}
+    #mbPdRoot .mb-foil-swatch--copper{background:linear-gradient(135deg,#ffe8c8,#cd7f32,#8b4513)}
+    #mbPdRoot .mb-foil-swatch.is-selected{outline:2px solid #111827;outline-offset:1px}
+    #mbPdRoot .mb-transfer-preview{margin-top:6px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;text-align:center;font-family:"Courier New",monospace;font-size:14px;font-weight:700;letter-spacing:.16em;color:#c9a227}
+    #mbPdRoot .mb-tool-context{position:absolute;right:8px;bottom:8px;z-index:8;width:210px;min-height:76px;max-height:188px;overflow:auto;border:1px solid #d1d5db;border-radius:11px;background:rgba(255,255,255,.97);box-shadow:0 10px 28px rgba(15,23,42,.18)}
+    #mbPdRoot .mb-tool-context:empty{display:none}
+    #mbPdRoot .mb-tool-panel{padding:9px}.mb-pd .mb-tool-panel__title{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;font-size:10px;font-weight:800}.mb-pd .mb-tool-panel__hint{color:#6b7280;font-size:8.5px;font-weight:500}
+    #mbPdRoot .mb-editor-toolbar-row--text,#mbPdRoot .mb-editor-media-col__tools{display:flex;align-items:flex-end;gap:5px;flex-wrap:wrap}
+    #mbPdRoot .mb-actual-tool{display:flex;flex-direction:column;gap:3px;min-width:0;color:#6b7280;font-size:8px}
+    #mbPdRoot .mb-actual-tool button{min-height:31px;padding:5px 8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#374151;font-size:9px;font-weight:600}
+    #mbPdRoot .mb-editor-tool-select--font{width:96px;padding:6px;border:1px solid #d1d5db;border-radius:7px;background:#fff;font-size:9px}
+    #mbPdRoot .mb-editor-size-tool{display:flex;align-items:center;gap:5px;width:100%}.mb-pd .mb-editor-size-tool input{min-width:0;flex:1;accent-color:#111827}.mb-pd .mb-editor-size-tool output{min-width:35px;padding:3px;border:1px solid #d1d5db;border-radius:5px;text-align:center;font-size:9px}
+    #mbPdRoot .mb-font-menu{display:grid;gap:3px;margin-top:6px;padding:5px;border:1px solid #e5e7eb;border-radius:7px;background:#fff}.mb-pd .mb-font-menu span{padding:4px 6px;border-radius:5px;font-size:9px}.mb-pd .mb-font-menu .is-selected{background:#eff6ff;color:#1d4ed8;font-weight:700}
+    #mbPdRoot .mb-upload-zone{display:grid;place-items:center;height:55px;border:1px dashed #94a3b8;border-radius:8px;background:#f8fafc;color:#475467;font-size:9px}
+    #mbPdRoot .mb-ai-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center}.mb-pd .mb-ai-frame{display:grid;place-items:center;height:62px;border:1px solid #e5e7eb;border-radius:7px;font-size:8px;overflow:hidden}.mb-pd .mb-ai-frame.before{background:repeating-linear-gradient(45deg,#fee2e2 0 7px,#fff 7px 14px)}.mb-pd .mb-ai-frame.after{background:repeating-conic-gradient(#f3f4f6 0 25%,#fff 0 50%) 0/12px 12px}.mb-pd .mb-ai-subject{display:grid;place-items:center;width:42px;height:38px;border-radius:45%;background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;font-size:7px;font-weight:700}
+    #mbPdRoot .mb-clipart-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.mb-pd .mb-clipart-mini button{aspect-ratio:1;border:1px solid #e5e7eb;border-radius:7px;background:#fff0f5;color:#e11d48;font-size:18px}
+    #mbPdRoot .mb-diecut-options{display:flex;gap:5px}.mb-pd .mb-diecut-options button{flex:1;padding:6px 4px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;font-size:8px}.mb-pd .mb-diecut-options .is-selected{border-color:#ef4444;background:#fff1f2;color:#b91c1c}
+    #mbPdRoot .mb-post-options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.mb-pd .mb-post-options button{padding:7px 3px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;font-size:8px}.mb-pd .mb-post-options .is-selected{border-color:#d4a72c;background:#fffbeb;color:#92400e}
+    #mbPdRoot .mb-editor-mobile-fabs{display:none;position:absolute;left:7px;top:48px;z-index:6;gap:7px;flex-direction:column}.mb-pd .mb-editor-mobile-fabs button{width:48px;min-height:48px;padding:4px 2px;border:1px solid #d1d5db;border-radius:9px;background:#fff;color:#374151;font-size:8px;line-height:1.35;white-space:nowrap}
+    #mbPdRoot .mb-tool-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid #e5e7eb;background:#fbfcfe}
+    #mbPdRoot .mb-tool-nav button{appearance:none;min-width:72px;min-height:34px;padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#344054;font-size:11px;font-weight:700;cursor:pointer}
+    #mbPdRoot .mb-tool-nav button:disabled{opacity:.4;cursor:not-allowed}
+    #mbPdRoot .mb-tool-nav__meta{font-size:10px;color:#667085;font-weight:700}
+    #mbPdRoot .mb-editor-diecut-panel--demo{padding:8px;border:1px solid #e5e7eb;border-radius:10px;background:#fff}
+    #mbPdRoot .mb-editor-diecut-panel--demo .mb-editor-diecut-buttons{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+    #mbPdRoot .mb-editor-diecut-panel--demo .mb-editor-icon-btn{flex:0 0 58px;width:58px}
+    #mbPdRoot .mb-editor-diecut-panel--demo .mb-editor-icon-btn.is-on .mb-editor-icon-btn__icon,
+    #mbPdRoot .mb-editor-diecut-panel--demo .mb-editor-icon-btn.is-active .mb-editor-icon-btn__icon{border-color:#c026d3;background:rgba(192,38,211,.08);color:#7e22ce}
+    #mbPdRoot .mb-editor-diecut-panel-actions{display:flex;gap:4px}
+    #mbPdRoot .mb-editor-diecut-action-btn{flex:1;appearance:none;min-height:32px;padding:6px 4px;border:1px solid #d1d5db;border-radius:8px;background:#fff;color:#374151;font-size:9px;font-weight:700}
+    #mbPdRoot .mb-editor-diecut-action-btn.is-active,#mbPdRoot .mb-editor-diecut-action-btn.is-applied{border-color:#c026d3;color:#7e22ce;background:rgba(192,38,211,.08)}
+    #mbPdRoot .mb-editor-diecut-action-btn:disabled{opacity:.45}
+    #mbPdRoot .mb-demo-art.is-keyring::after{content:"";position:absolute;left:50%;top:-10px;width:18px;height:18px;border:2px dashed #ef4444;border-radius:50%;transform:translateX(-50%);background:transparent}
+    #mbPdRoot .mb-demo-art.is-keyring{border:2px dashed #ef4444}
+    #mbPdRoot .mb-sample-design{position:relative;width:min(78%,230px);height:150px;border:2px dashed #ef4444;border-radius:18px;background:linear-gradient(160deg,#fff,#f8fafc);box-shadow:0 8px 18px rgba(15,23,42,.12);overflow:hidden}
+    #mbPdRoot .mb-sample-design::before{content:"";position:absolute;left:50%;top:8px;width:16px;height:16px;border:2px dashed #ef4444;border-radius:50%;transform:translateX(-50%)}
+    #mbPdRoot .mb-sample-design__art{position:absolute;left:50%;top:54%;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b 55%,#ea580c);box-shadow:0 6px 14px rgba(234,88,12,.28)}
+    #mbPdRoot .mb-sample-design__text{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:#111827;color:#fff;font-size:9px;font-weight:800;white-space:nowrap}
+    #mbPdRoot .mb-sample-meta{display:grid;gap:4px;margin-top:8px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;font-size:9px;color:#475467}
+    #mbPdRoot .mb-sample-meta b{color:#111827}
+    #mbPdRoot .mb-data-downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+    #mbPdRoot .mb-data-downloads button{appearance:none;min-height:42px;border:1px solid #111827;border-radius:9px;background:#111827;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+    #mbPdRoot .mb-data-downloads button.secondary{background:#fff;color:#111827}
+    #mbPdRoot .mb-style-tour .mb-demo-pointer{display:none!important}
+    #mbPdRoot .mb-style-mock{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #mbPdRoot .mb-style-split-label{display:block;margin-bottom:6px;padding:5px 8px;border-radius:7px;background:#101828;color:#fff;font-size:9px;font-weight:800}
+    #mbPdRoot .mb-style-split-label--front{background:#1f6fff}
+    #mbPdRoot .mb-radius-live{margin-top:8px;font-size:10px;color:#667085}
+    #mbPdRoot .mb-radius-live b{color:#1f6fff}
+    #mbPdRoot .mb-style-field{position:relative;display:block;margin-top:3px}
+    #mbPdRoot .mb-style-field input{margin-top:0;caret-color:transparent}
+    #mbPdRoot .mb-style-field.is-typing input{border-color:#1f6fff;box-shadow:0 0 0 2px rgba(31,111,255,.18)}
+    #mbPdRoot .mb-style-field__caret{
+      position:absolute;top:50%;width:1.5px;height:14px;margin-top:-7px;background:#1f6fff;
+      pointer-events:none;opacity:0;animation:mbCaret .85s step-end infinite
+    }
+    #mbPdRoot .mb-style-field.is-typing .mb-style-field__caret{opacity:1}
+    @keyframes mbCaret{50%{opacity:0}}
+    #mbPdRoot .mb-sample-design__text.is-foil-text{
+      padding:0;border:0;background:linear-gradient(135deg,#fff7a8,#ffd400 45%,#f2b900);
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+      filter:drop-shadow(0 1px 0 rgba(180,120,0,.45));font-size:13px
+    }
+    @media(max-width:840px){
+      #mbPdRoot .mb-editor-mobile-fabs{display:none}
+      #mbPdRoot .mb-editor-real .mb-editor-head-tools--desktop{display:flex}
+      #mbPdRoot .mb-editor-real .mb-editor-workspace{height:300px}
+      #mbPdRoot .mb-editor-real .mb-editor-canvas-stack{width:min(66vw,280px);height:170px}
+      #mbPdRoot .mb-split-demo{grid-template-columns:1fr;min-height:0}
+    }
+    #mbPdRoot .mb-order-tour{position:relative;min-height:0}
+    #mbPdRoot .mb-order-tour .mb-editor-real{border:0;border-radius:0}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-head{padding:6px 8px;gap:4px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-head-bar{min-height:28px;gap:8px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-head-guide-toggle{padding:3px 8px;border-radius:5px;font-size:10px;line-height:1.2;width:auto}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-head-save{padding:4px 10px;border-radius:5px;font-size:11px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-head-tools{gap:2px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-icon-btn{flex:0 0 34px;padding:1px 2px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-icon-btn__icon{width:22px;height:22px;border-radius:6px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-icon-btn__icon svg{width:14px;height:14px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-icon-btn__label{font-size:8px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-head-divider{min-height:28px;margin:0 3px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-workspace{height:132px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-canvas-stack{width:min(78%,210px);height:118px}
+    #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-canvas-stack .mb-sample-design{position:absolute;inset:18px;width:auto;height:auto;margin:0}
+    #mbPdRoot .mb-order-tour.is-playing[data-step="front"] #mbOrderFrontCta{animation:mbCtaPulse 1s ease-in-out infinite}
+    #mbPdRoot .mb-order-tour.is-playing[data-step="editor"] #mbOrderSaveBtn{animation:mbSavePulse 1.2s ease-in-out infinite}
+    #mbPdRoot .mb-order-tour[data-step="done"] #mbOrderBuyBtn{animation:mbCtaPulse 1s ease-in-out infinite}
+    @keyframes mbSavePulse{0%,100%{box-shadow:0 0 0 0 rgba(31,111,255,.25);transform:scale(1)}50%{box-shadow:0 0 0 7px rgba(31,111,255,0);transform:scale(1.04)}}
+    #mbPdRoot .mb-order-customer-stack{position:relative;display:flex;flex-direction:column;min-height:100%;background:#fff}
+    #mbPdRoot .mb-order-storefront{position:relative;z-index:1;padding:10px 12px 12px;background:#fff;transition:filter .35s,opacity .35s}
+    #mbPdRoot .mb-order-editor-layer{
+      position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:rgba(15,23,42,.42);
+      opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .28s,transform .28s
+    }
+    #mbPdRoot .mb-order-tour[data-step="editor"] .mb-order-editor-layer{opacity:1;pointer-events:auto;transform:none}
+    #mbPdRoot .mb-order-editor-layer .mb-editor-real{
+      margin:auto 8px 8px;max-height:calc(100% - 16px);border-radius:12px;box-shadow:0 18px 40px rgba(15,23,42,.28);overflow:hidden
+    }
+    #mbPdRoot .mb-order-tour[data-step="admin"],
+    #mbPdRoot .mb-order-tour[data-step="orders"],
+    #mbPdRoot .mb-order-tour[data-step="view"]{--mb-order-left-dim:1}
+    #mbPdRoot .mb-order-tour[data-step="admin"] .mb-order-customer-stack::after,
+    #mbPdRoot .mb-order-tour[data-step="orders"] .mb-order-customer-stack::after,
+    #mbPdRoot .mb-order-tour[data-step="view"] .mb-order-customer-stack::after{
+      content:"";position:absolute;inset:0;z-index:8;background:rgba(15,23,42,.45);backdrop-filter:blur(2px);pointer-events:none
+    }
+    #mbPdRoot .mb-order-tour[data-step="admin"] .mb-split-pane:first-child .mb-split-pane__body,
+    #mbPdRoot .mb-order-tour[data-step="orders"] .mb-split-pane:first-child .mb-split-pane__body,
+    #mbPdRoot .mb-order-tour[data-step="view"] .mb-split-pane:first-child .mb-split-pane__body{filter:saturate(.7)}
+    #mbPdRoot .mb-order-storefront .mb-editor-cta.is-done{animation:none}
+    #mbPdRoot .mb-order-tour[data-step="done"] .mb-order-storefront .mb-editor-cta.is-done{animation:mbCtaPulse 1s ease-in-out infinite}
+    #mbPdRoot .mb-order-customer-stack .mb-product-photo{aspect-ratio:1;max-height:168px}
+    #mbPdRoot .mb-order-customer-stack .mb-editor-cta-slot--main{margin:8px 0 12px!important}
+    #mbPdRoot .mb-order-customer-stack .mb-c24-option th{font-size:10px;width:44px}
+    #mbPdRoot .mb-order-customer-stack .mb-c24-option select{height:28px;font-size:11px}
+    #mbPdRoot .mb-order-customer-stack .mb-product-order .mb-c24-price .sale{font-size:14px}
+    #mbPdRoot .mb-order-customer-stack .mb-buy-row button{min-height:36px;font-size:11px}
+    #mbPdRoot .mb-order-left-pointer{
+      position:absolute;z-index:12;opacity:0;pointer-events:none;width:28px;height:34px;
+      filter:drop-shadow(0 2px 2px rgba(15,23,42,.25));transition:left .25s,top .25s,opacity .2s
+    }
+    #mbPdRoot .mb-order-admin{position:relative;padding:12px;background:#f4f6f8;min-height:100%}
+    #mbPdRoot .mb-order-admin .page-title{margin:0 0 4px;font-size:15px}
+    #mbPdRoot .mb-order-admin .page-desc{margin:0 0 10px;color:#667085;font-size:9.5px;line-height:1.5}
+    #mbPdRoot .mb-order-tour .orders-title{margin:0 0 8px;font-size:12px}
+    #mbPdRoot .order-created{animation:none}
+    #mbPdRoot .order-created.is-new{animation:mbNewOrder .7s ease-out}
+    @keyframes mbNewOrder{0%{background:#dbeafe;transform:translateY(-7px)}100%{background:#fff;transform:none}}
+    #mbPdRoot .mb-order-tour[data-step="orders"] .mb-design-link,
+    #mbPdRoot .mb-order-tour[data-step="view"] .mb-design-link{border:2px solid #2563eb;border-radius:6px;background:#eff6ff;animation:mbDesignLinkPulse 1s ease-in-out infinite}
+    #mbPdRoot .mb-design-view{
+      margin-top:10px;padding:10px;border:1px solid #bfdbfe;border-radius:12px;background:#fff;
+      box-shadow:0 10px 24px rgba(37,99,235,.12);opacity:0;transform:translateY(8px);pointer-events:none;transition:.28s
+    }
+    #mbPdRoot .mb-order-tour[data-step="view"] .mb-design-view{opacity:1;transform:none;pointer-events:auto}
+    #mbPdRoot .mb-design-view__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    #mbPdRoot .mb-design-view__head strong{font-size:11px}
+    #mbPdRoot .mb-design-view__head span{font-size:9px;color:#1d4ed8;font-weight:700}
+    #mbPdRoot .mb-design-view .mb-sample-design{width:min(90%,200px);height:130px;margin:0 auto}
+    #mbPdRoot .mb-design-view .mb-sample-meta{margin-top:8px}
+    #mbPdRoot .mb-order-tour .mb-demo-pointer{position:absolute;z-index:30;opacity:0;pointer-events:none;width:28px;height:34px;filter:drop-shadow(0 2px 2px rgba(15,23,42,.25))}
+    @keyframes mbDesignLinkPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.2)}50%{box-shadow:0 0 0 7px rgba(37,99,235,0)}}
+    #mbPdRoot .mb-style-input-live{position:relative}
+    #mbPdRoot .mb-style-input-live.is-typing{box-shadow:0 0 0 2px rgba(31,111,255,.25)}
+    #mbPdRoot .mb-style-caret{display:inline-block;width:1px;height:1em;margin-left:1px;background:#1f6fff;animation:mbCaret .8s step-end infinite;vertical-align:-1px}
+    @keyframes mbCaret{50%{opacity:0}}
+    #mbPdRoot .mb-style-tour{position:relative;min-height:300px}.mb-pd .mb-style-tour .mb-style-panel{min-height:244px}.mb-pd .mb-style-tour .mb-cta-preview{min-height:244px}
+    #mbPdRoot .mb-style-preview-set{display:grid;width:100%;gap:8px}.mb-pd .mb-style-preview-item>span{display:block;margin-bottom:3px;color:#667085;font-size:8.5px;font-weight:700}.mb-pd .mb-style-preview-item .mb-editor-root{width:100%}
+    #mbPdRoot .mb-radius-preview{display:none;padding:8px;border:1px solid #e5e7eb;border-radius:9px;background:#f8fafc}.mb-pd .mb-radius-preview.is-on{display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;align-items:center}.mb-pd .mb-radius-preview span{font-size:8px;color:#667085}.mb-pd .mb-radius-preview i{display:block;height:26px;border:2px solid #1f6fff;background:#eff6ff}
+    #mbPdRoot .mb-style-tour[data-step="radius"] .mb-style-preview-item{opacity:.42}
+    #mbPdRoot .mb-data-card{max-width:760px;margin:0 auto;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 30px rgba(16,24,40,.07)}
+    #mbPdRoot .mb-data-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    #mbPdRoot .mb-data-top strong{font-size:14px}.mb-data-top span{font-size:11px;color:#667085}
+    #mbPdRoot .mb-data-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    #mbPdRoot .mb-data-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:47px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe}
+    #mbPdRoot .mb-data-row span{font-size:10.5px;color:#667085}.mb-data-row b{font-size:12px;text-align:right}
+    #mbPdRoot .mb-data-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px;border:1px dashed #b2ccff;border-radius:12px;background:#f8fbff}
+    #mbPdRoot .mb-data-action button{min-height:42px;padding:8px 12px;border:0;border-radius:9px;background:#101828;color:#fff;font-size:11px;font-weight:800}
+    #mbPdRoot .mb-data-note{margin:10px 0 0;color:#98a2b3;font-size:10.5px;text-align:center}
+    #mbPdRoot .mb-products{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    #mbPdRoot .mb-product{min-height:160px;padding:18px;border:1px solid var(--line);border-radius:17px;background:#fff}
+    #mbPdRoot .mb-product .ico{display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;border-radius:12px;background:var(--soft);color:var(--blue)}
+    #mbPdRoot .mb-product svg{width:23px;height:23px}.mb-product h3{margin:0 0 6px;font-size:15px}.mb-product p{margin:0;color:var(--mute);font-size:12.5px}
+    #mbPdRoot .mb-faq{max-width:780px;margin:0 auto}.mb-faq details{margin-bottom:10px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#fff}.mb-faq summary{cursor:pointer;list-style:none;font-size:14px;font-weight:800}.mb-faq summary::-webkit-details-marker{display:none}.mb-faq summary::after{content:"＋";float:right;color:var(--blue)}.mb-faq details[open] summary::after{content:"－"}.mb-faq p{margin:12px 0 2px;color:var(--mute);font-size:13.5px}
+    #mbPdRoot .mb-final{margin:28px 18px 0;padding:24px 20px;border-radius:24px;text-align:center;color:#fff;background:linear-gradient(135deg,#1848e0 0%,#1f6fff 52%,#2de2fb 135%);box-shadow:0 18px 42px rgba(31,111,255,.26)}
+    #mbPdRoot .mb-final__logo{width:62px;height:62px;margin:0 auto 13px;padding:6px;border-radius:15px;background:#000}.mb-final__logo img{width:100%;height:100%;object-fit:contain}
+    #mbPdRoot .mb-final h2{margin:0 0 10px;font-size:clamp(24px,4vw,34px)}.mb-final p{max-width:550px;margin:0 auto;color:rgba(255,255,255,.9);font-size:14px}.mb-final .mb-actions{margin-top:20px}
+    #mbPdRoot .mb-note{margin:8px 20px 0;padding:8px 0 0;border-top:1px solid var(--line);text-align:center;color:#98a2b3;font-size:11.5px}
+    @media(max-width:840px){
+      #mbPdRoot .mb-summary-grid{grid-template-columns:1fr 1fr}
+      #mbPdRoot .mb-flow-card{grid-template-columns:1fr}
+      #mbPdRoot .mb-products{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:600px){
+      html{scroll-behavior:auto}
+      #mbPdRoot{padding-top:16px}
+      #mbPdRoot .mb-hero{margin:0 10px;padding:42px 16px 38px;border-radius:20px}
+      #mbPdRoot .mb-hero__logo{width:82px;height:82px;border-radius:21px}
+      #mbPdRoot .mb-hero h1{font-size:30px;line-height:1.2}
+      #mbPdRoot .mb-hero__lead{font-size:14px}
+      #mbPdRoot .mb-actions{display:grid;grid-template-columns:1fr;width:100%}
+      #mbPdRoot .mb-btn{width:100%;min-height:50px}
+      #mbPdRoot .mb-sec{padding:60px 14px 0}
+      #mbPdRoot .mb-summary-grid,#mbPdRoot .mb-compare,#mbPdRoot .mb-data-grid,#mbPdRoot .mb-style-mock{grid-template-columns:1fr}
+      #mbPdRoot .mb-products{grid-template-columns:1fr 1fr}
+      #mbPdRoot .mb-product{min-height:0;padding:14px}
+      #mbPdRoot .mb-product h3{font-size:13px}
+      #mbPdRoot .mb-product p{font-size:11px}
+      #mbPdRoot .mb-data-downloads{grid-template-columns:1fr}
+      #mbPdRoot .mb-split-demo{gap:10px}
+      #mbPdRoot .mb-summary{min-height:0}
+      #mbPdRoot .mb-flow-card{padding:14px;border-radius:18px}
+      #mbPdRoot .mb-live__head{align-items:flex-start;flex-direction:column}
+      #mbPdRoot .mb-live__body{padding:0}
+      #mbPdRoot .mb-guide-callout{align-items:flex-start}
+      #mbPdRoot .mb-demo-viewport{min-height:0}
+      #mbPdRoot .mb-real-admin{padding:9px}
+      #mbPdRoot .mb-real-admin .table-wrap{overflow-x:auto}
+      #mbPdRoot .mb-real-admin table.data-table{min-width:430px}
+      #mbPdRoot .mb-product-detail-real{grid-template-columns:1fr}
+      #mbPdRoot .mb-product-order{min-width:0}
+      #mbPdRoot .mb-storefront-result{padding:10px}
+      #mbPdRoot .mb-editor-real .mb-editor-head{padding:8px 10px}
+      #mbPdRoot .mb-editor-real .mb-editor-head-guide-toggle{font-size:11px;padding:4px 8px}
+      #mbPdRoot .mb-editor-real .mb-editor-head-save{font-size:11px;padding:5px 10px}
+      #mbPdRoot .mb-editor-real .mb-editor-workspace{height:430px}
+      #mbPdRoot .mb-editor-real .mb-editor-canvas-stack{top:27%;width:min(64vw,240px);height:150px}
+      #mbPdRoot .mb-tool-context{left:6px;right:6px;bottom:6px;width:auto;max-height:168px}
+      #mbPdRoot .mb-tool-panel{padding:8px}
+      #mbPdRoot .mb-font-menu{grid-template-columns:1fr 1fr}
+      #mbPdRoot .mb-ai-compare{grid-template-columns:1fr auto 1fr}
+      #mbPdRoot .mb-editor-real .mb-editor-guide-caption{min-height:72px}
+      #mbPdRoot .mb-tool-index{flex-basis:48px;width:48px;min-width:48px}
+      #mbPdRoot .mb-order-tour{min-height:360px}
+      #mbPdRoot .mb-order-tour .mb-editor-real .mb-editor-workspace{height:150px}
+      #mbPdRoot .mb-order-table{width:100%;font-size:8.5px}
+      #mbPdRoot .mb-order-table th,#mbPdRoot .mb-order-table td{padding:6px 4px}
+      #mbPdRoot .mb-style-tour{min-height:0}
+      #mbPdRoot .mb-style-tour .mb-style-panel,#mbPdRoot .mb-style-tour .mb-cta-preview{min-height:0}
+      #mbPdRoot .mb-cta-preview{padding:12px}
+      #mbPdRoot .mb-style-preview-set{gap:10px}
+      #mbPdRoot .mb-data-row{align-items:flex-start;flex-direction:column;gap:3px}
+      #mbPdRoot .mb-admin-mock{grid-template-columns:92px 1fr}
+      #mbPdRoot .mb-admin-nav span{padding:6px 4px}
+      #mbPdRoot .mb-form-row{grid-template-columns:58px 1fr}
+      #mbPdRoot .mb-order-flow{grid-template-columns:1fr}.mb-order-flow .arrow{text-align:center;transform:rotate(90deg)}
+      #mbPdRoot .mb-order-table{display:block;overflow-x:auto;white-space:nowrap}
+      #mbPdRoot .mb-data-action{align-items:stretch;flex-direction:column}
+      #mbPdRoot .mb-final{margin:60px 10px 0;padding:34px 18px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      #mbPdRoot *,#mbPdRoot *::before,#mbPdRoot *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}
+    }
+  </style>
+</head>
+<body><nav aria-label="Portfolio" style="padding:12px 20px;background:#0b1425;color:white;font:600 14px sans-serif"><a href="../../../work/makerbridge.html" style="color:white;text-decoration:none">← 포트폴리오로 돌아가기</a></nav>
+<main id="mbPdRoot" class="mb-pd">
+  <section class="mb-hero" aria-labelledby="mbHeroTitle">
+    <div class="mb-hero__logo"><img src="detail-assets/logo.png" alt="MakerBridge"></div>
+    <span class="mb-hero__label">카페24 커스텀 제품 판매용</span>
+    <h1 id="mbHeroTitle">커스텀 제품 <span class="mb-gradient-text">디자인 에디터</span>,<br><span class="mb-gradient-text">가공된 출력 데이터</span>로 바로 제작</h1>
+    <p class="mb-hero__lead">고객이 상품 상세페이지에서 직접 디자인하고,<br>완성된 디자인과 주문 정보를 연결해 받아보세요.<br>커스텀 제품마다 반복하던 시안 작업과 파일 정리를 줄일 수 있습니다.</p>
+    <div class="mb-badges" aria-label="핵심 기능">
+      <span>고객 직접 디자인</span><span>주문별 디자인 연결</span><span>제작 데이터 확인·다운로드</span>
+    </div>
+    <div class="mb-actions">
+      <a class="mb-btn mb-btn--primary" href="#mbCoreFlow">사용 흐름 보기</a>
+      <a class="mb-btn mb-btn--secondary" href="#mbSummaryTitle">주요 기능 보기</a>
+    </div>
+  </section>
+
+  <section class="mb-sec" aria-labelledby="mbSummaryTitle">
+    <div class="mb-sec__head">
+      <span class="mb-eyebrow">한 흐름으로</span>
+      <h2 id="mbSummaryTitle">메이커브릿지로 달라지는 커스텀 제품 판매</h2>
+      <p class="mb-sec__desc">고객의 디자인부터 주문 확인과 제작 준비까지 한 흐름으로 연결합니다.</p>
+    </div>
+    <div class="mb-summary-grid">
+      <article class="mb-summary">
+        <div class="mb-mini mb-mini--editor"><span class="mb-mini__cursor" aria-hidden="true"></span></div>
+        <h3>고객용 디자인 에디터</h3>
+        <p>상품 상세페이지에서 고객이 직접 문구와 이미지를 편집합니다.</p>
+      </article>
+      <article class="mb-summary">
+        <div class="mb-mini mb-mini--setting"><span class="cut"></span><span class="zone"></span></div>
+        <h3>제품별 편집 영역 설정</h3>
+        <p>상품 규격에 맞춰 작업 영역, 안전 영역, 칼선을 설정합니다.</p>
+      </article>
+      <article class="mb-summary">
+        <div class="mb-mini mb-mini--order"><span class="node a">디자인</span><span class="line"></span><span class="dot"></span><span class="node b">주문</span></div>
+        <h3>주문과 디자인 연결</h3>
+        <p>고객이 저장한 디자인을 해당 상품과 주문 기준으로 확인합니다.</p>
+      </article>
+      <article class="mb-summary">
+        <div class="mb-mini mb-mini--data"><div class="row"><b>주문</b><span>#001</span></div><div class="row"><b>디자인</b><span class="ok">완료</span></div><div class="row"><b>제작</b><span>확인 가능</span></div></div>
+        <h3>제작 데이터 확인</h3>
+        <p>주문별 디자인과 선택 옵션을 확인하고 제작 업무에 활용합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-sec" aria-labelledby="mbCompareTitle">
+    <div class="mb-sec__head">
+      <span class="mb-eyebrow">도입 전후</span>
+      <h2 id="mbCompareTitle">커스텀 제품마다 시안을 직접 만들고 계신가요?</h2>
+      <p class="mb-sec__desc">고객별 시안 제작과 파일 확인을 반복하는 대신, 고객이 직접 완성한 디자인을 주문과 함께 관리하세요.</p>
+    </div>
+    <div class="mb-compare">
+      <article class="before">
+        <h3>기존 커스텀 주문 방식</h3>
+        <ul class="mb-check-list">
+          <li>고객 요청을 채팅이나 메일로 다시 확인</li><li>주문마다 시안을 직접 제작</li>
+          <li>수정 요청과 최종본을 여러 차례 전달</li><li>주문 정보와 제작 파일을 수동으로 매칭</li><li>제작 전에 크기와 옵션을 다시 확인</li>
+        </ul>
+      </article>
+      <article class="after">
+        <h3>메이커브릿지 사용 시</h3>
+        <ul class="mb-check-list">
+          <li>고객이 상품 페이지에서 직접 디자인</li><li>제품별 설정 범위 안에서 편집 진행</li>
+          <li>완성된 디자인이 주문 정보와 연결</li><li>관리자에서 주문별 디자인과 옵션 확인</li><li>확인된 데이터를 출력·제작 업무에 활용</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-sec" id="mbCoreFlow" aria-labelledby="mbCoreTitle">
+    <div class="mb-sec__head">
+      <span class="mb-eyebrow">사용 흐름</span>
+      <h2 id="mbCoreTitle">실제 사용 흐름을 확인해 보세요</h2>
+      <p class="mb-sec__desc">상품 설정부터 고객 편집, 주문 확인과 제작 준비까지 메이커브릿지의 핵심 흐름입니다.</p>
+    </div>
+
+    <article class="mb-flow-card">
+      <div class="mb-flow-copy">
+        <span class="no">01</span><h3>상품 연결 버튼으로 편집 기능을 연결합니다</h3>
+        <p>상점 어드민의 상품 연결 목록에서 제품 종류를 고르고 <strong>연결</strong>을 누르면 해당 상품에 편집 기능이 적용됩니다.</p>
+        <ul><li>상품 연결 목록에서 종류 선택</li><li>연결 완료 상태로 변경</li><li>상품 상세 구매하기 위에 편집하기 버튼 생성</li></ul>
+      </div>
+      <div class="mb-live">
+        <div class="mb-live__head">상품 연결 → 상품 상세 반영 <span>연결하면 편집하기가 나타납니다</span></div>
+        <div class="mb-live__body">
+          <div class="mb-demo-viewport mb-connect-tour mb-auto-demo" id="mbConnectTour" data-step="connect" aria-label="상품 연결 후 편집 버튼 생성 과정">
+            <div class="mb-split-demo">
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label">스토어어드민</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-real-admin" id="mbConnectAdmin">
+                    <div class="notice" id="mbConnectNotice">연결되었습니다. 치수·칼선·도구를 이어서 맞추세요.</div>
+                    <h4 class="page-title">상품 연결</h4>
+                    <p class="page-desc">카페24 상품마다 종류를 고르고 <strong>연결</strong>하면 됩니다.</p>
+                    <div class="card table-wrap" style="margin-top:6px">
+                      <table class="data-table">
+                        <thead><tr><th>카페24 상품</th><th>옵션</th><th>연결</th></tr></thead>
+                        <tbody><tr><td><strong>커스텀 아크릴 키링</strong><div class="stat-note">No.56</div></td><td><span class="badge wait" id="mbConnectBadge">대기</span></td><td id="mbConnectCell"><form><select aria-label="상품 종류"><option>아크릴 키링·굿즈</option></select><button class="btn small" type="button" id="mbConnectBtn">연결</button></form></td></tr></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label mb-split-pane__label--front">스토어프론트</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-storefront-result is-on" id="mbStorefrontResult">
+                    <div class="mb-product-detail-real">
+                      <div class="mb-product-photo"><img src="detail-assets/product-keyring.jpg" alt="커스텀 아크릴 키링"></div>
+                      <div class="mb-product-order">
+                        <h4>커스텀 아크릴 키링</h4>
+                        <div class="mb-c24-price"><span class="sale">12,900</span><span class="won">원</span><span class="ref">15,000원</span></div>
+                        <table class="mb-c24-option" aria-label="상품 옵션">
+                          <tr>
+                            <th scope="row">사이즈</th>
+                            <td>
+                              <select aria-label="사이즈 선택">
+                                <option value="">- [필수] 옵션을 선택해 주세요 -</option>
+                                <option selected>50 × 50 mm</option>
+                                <option>70 × 70 mm</option>
+                                <option>90 × 90 mm</option>
+                              </select>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row">부자재</th>
+                            <td>
+                              <select aria-label="부자재 선택">
+                                <option value="">- [필수] 옵션을 선택해 주세요 -</option>
+                                <option selected>볼체인</option>
+                                <option>키링고리</option>
+                                <option>휴대폰줄</option>
+                              </select>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row">수량</th>
+                            <td><div class="mb-c24-qty" aria-label="수량"><button type="button" tabindex="-1">−</button><span>1</span><button type="button" tabindex="-1">+</button></div></td>
+                          </tr>
+                        </table>
+                        <div class="mb-editor-root mb-connect-cta-root" id="mbConnectCtaRoot" aria-live="polite"></div>
+                        <div class="mb-buy-row"><button type="button">담기</button><button type="button" class="buy">구매하기</button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="mb-demo-pointer" id="mbConnectPointer" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M2 1.5v21l5.6-5.1 4.2 10 4.5-2-4.2-9.5H20z" fill="#fff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="mb-guide-callout"><span class="step" id="mbConnectStep">01</span><div><strong id="mbConnectTitle">왼쪽에서 연결을 누릅니다</strong><p id="mbConnectDesc">연결이 끝나면 왼쪽이 흐려지고 오른쪽 상품상세 안내가 이어집니다.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mb-flow-card">
+      <div class="mb-flow-copy">
+        <span class="no">02</span><h3>고객 편집기에서 버튼별 동작을 확인합니다</h3>
+        <p>고객 편집기 화면에서 버튼별 동작을 확인합니다. 안내가 진행되는 중에도 스크롤과 직접 선택이 가능합니다.</p>
+        <ul><li>정렬·반전·레이어·되돌리기</li><li>문자·이미지·그림모음·칼선</li><li>박·서명란·전사 후가공</li><li>PC·모바일 도구 구성</li></ul>
+      </div>
+      <div class="mb-live">
+        <div class="mb-live__head">고객용 디자인 편집기 <span>버튼별로 동작을 확인합니다</span></div>
+        <div class="mb-live__body">
+          <div class="mb-editor-real mb-auto-demo" id="mbEditorDemo">
+            <div class="mb-editor-head">
+              <div class="mb-editor-head-bar">
+                <div class="mb-editor-head-title-slot"><button class="mb-editor-head-guide-toggle" type="button">가이드</button></div>
+                <div class="mb-editor-head-bar-actions"><button class="mb-editor-head-save" type="button">디자인 저장</button></div>
+              </div>
+              <div class="mb-editor-head-tools mb-editor-head-tools--desktop" id="mbToolRail" role="tablist" aria-label="편집기 도구"></div>
+            </div>
+            <div class="mb-editor-workspace">
+              <div class="mb-editor-canvas-stack"><div class="mb-demo-art" id="mbDemoObject"></div></div>
+              <div class="mb-tool-context" id="mbToolContext" aria-live="polite"></div>
+            </div>
+            <div class="mb-editor-guide-caption"><b class="mb-tool-index" id="mbToolIndex">1 / 27</b><div><b id="mbToolTitle">왼쪽 정렬</b><p id="mbToolDesc">선택한 요소를 작업 영역의 왼쪽 기준선에 맞춥니다.</p></div></div>
+            <div class="mb-tool-nav" aria-label="단계 이동">
+              <button type="button" id="mbToolPrev">← 이전</button>
+              <span class="mb-tool-nav__meta" id="mbToolNavMeta">버튼을 직접 고르거나 이전·다음으로 확인</span>
+              <button type="button" id="mbToolNext">다음 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mb-flow-card">
+      <div class="mb-flow-copy">
+        <span class="no">03</span><h3>편집하기부터 저장·제작현황 확인까지 이어집니다</h3>
+        <p>왼쪽에서 편집하기 → 편집기 → 저장 → 편집완료 순서를 본 뒤, 오른쪽 스토어어드민에서 디자인 보기로 확인합니다.</p>
+        <ul><li>스토어프론트 편집하기</li><li>편집기 열림 · 디자인 저장</li><li>편집완료로 복귀</li><li>어드민 제작현황 디자인 보기</li></ul>
+      </div>
+      <div class="mb-live">
+        <div class="mb-live__head">스토어프론트 → 편집기 → 스토어어드민 <span>저장한 디자인을 제작현황에서 확인</span></div>
+        <div class="mb-live__body">
+          <div class="mb-order-tour mb-auto-demo" id="mbOrderTour" data-step="front">
+            <div class="mb-split-demo">
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label mb-split-pane__label--front">스토어프론트 · 고객편집기</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-order-customer-stack" id="mbOrderCustomerStack">
+                    <div class="mb-order-storefront">
+                      <div class="mb-product-detail-real">
+                        <div class="mb-product-photo"><img src="detail-assets/product-keyring.jpg" alt="커스텀 아크릴 키링"></div>
+                        <div class="mb-product-order">
+                          <h4>커스텀 아크릴 키링</h4>
+                          <div class="mb-c24-price"><span class="sale">12,900</span><span class="won">원</span></div>
+                          <table class="mb-c24-option" aria-label="상품 옵션">
+                            <tr>
+                              <th scope="row">사이즈</th>
+                              <td>
+                                <select aria-label="사이즈 선택">
+                                  <option value="">- [필수] 옵션을 선택해 주세요 -</option>
+                                  <option selected>50 × 50 mm</option>
+                                  <option>70 × 70 mm</option>
+                                </select>
+                              </td>
+                            </tr>
+                            <tr>
+                              <th scope="row">부자재</th>
+                              <td>
+                                <select aria-label="부자재 선택">
+                                  <option value="">- [필수] 옵션을 선택해 주세요 -</option>
+                                  <option selected>볼체인</option>
+                                  <option>키링고리</option>
+                                </select>
+                              </td>
+                            </tr>
+                          </table>
+                          <div class="mb-editor-root">
+                            <div class="mb-editor-cta-slot mb-editor-cta-slot--main">
+                              <button type="button" class="mb-editor-cta mb-editor-cta--main" id="mbOrderFrontCta"><span class="mb-editor-cta__main" id="mbOrderFrontLabel">편집하기</span><span class="mb-editor-cta__sub">다시 편집하기</span></button>
+                            </div>
+                          </div>
+                          <div class="mb-buy-row"><button type="button">담기</button><button type="button" class="buy" id="mbOrderBuyBtn">구매하기</button></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mb-order-editor-layer" id="mbOrderEditorLayer" aria-hidden="true">
+                      <div class="mb-editor-real" id="mbOrderEditor">
+                        <div class="mb-editor-head">
+                          <div class="mb-editor-head-bar">
+                            <div class="mb-editor-head-title-slot"><button type="button" class="mb-editor-head-guide-toggle">가이드</button></div>
+                            <div class="mb-editor-head-bar-actions"><button type="button" class="mb-editor-head-save" id="mbOrderSaveBtn">디자인 저장</button></div>
+                          </div>
+                          <div class="mb-editor-head-tools mb-editor-head-tools--desktop" id="mbOrderToolRail" aria-label="편집기 도구"></div>
+                        </div>
+                        <div class="mb-editor-workspace">
+                          <div class="mb-editor-canvas-stack">
+                            <div class="mb-sample-design" id="mbOrderEditorDesign" aria-label="고객 완성 디자인 예시"><span class="mb-sample-design__art"></span><span class="mb-sample-design__text is-foil-text">LOVE · 2026</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="mb-order-left-pointer" id="mbOrderLeftPointer" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M2 1.5v21l5.6-5.1 4.2 10 4.5-2-4.2-9.5H20z" fill="#fff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label">스토어어드민</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-order-admin" id="mbOrderAdmin">
+                    <h4 class="page-title">제작현황</h4>
+                    <p class="page-desc">주문과 연결된 고객 디자인을 <strong>디자인 보기</strong>로 확인합니다.</p>
+                    <div class="card table-wrap" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:0;overflow:hidden">
+                      <table class="mb-order-table" aria-label="제작현황 신규 주문" style="margin:0;border:0;border-radius:0">
+                        <thead><tr><th>주문</th><th>상품</th><th>디자인</th><th>Cafe24</th></tr></thead>
+                        <tbody><tr class="order-created" id="mbCreatedOrder"><td>20260804-001</td><td>아크릴 키링</td><td><a class="badge work mb-design-link" href="#mbOrderDesignView" id="mbDesignViewBtn">디자인 보기</a></td><td>결제완료</td></tr></tbody>
+                      </table>
+                    </div>
+                    <div class="mb-design-view" id="mbOrderDesignView" aria-live="polite">
+                      <div class="mb-design-view__head"><strong>디자인 미리보기</strong><span>고객편집기 저장본 그대로</span></div>
+                      <div class="mb-sample-design" aria-label="디자인 보기 미리보기"><span class="mb-sample-design__art"></span><span class="mb-sample-design__text is-foil-text">LOVE · 2026</span></div>
+                      <div class="mb-sample-meta"><div>디자인 번호 <b>#0842</b></div><div>칼선 <b>바깥 2.5mm · 고리적용</b></div><div>후가공 <b>금박</b></div><div>문구 <b>LOVE · 2026</b></div></div>
+                    </div>
+                    <span class="mb-demo-pointer" id="mbOrderPointer" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M2 1.5v21l5.6-5.1 4.2 10 4.5-2-4.2-9.5H20z" fill="#fff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mb-guide-callout"><span class="step" id="mbOrderStep">01</span><div><strong id="mbOrderTitle">왼쪽 상품상세에서 편집하기를 누릅니다</strong><p id="mbOrderDesc">편집하기를 누르면 고객 편집기가 열립니다.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mb-flow-card">
+      <div class="mb-flow-copy">
+        <span class="no">04</span><h3>관리자 설정이 상품 상세 버튼에 반영됩니다</h3>
+        <p>상점 어드민에서 편집 버튼 문구, 완료 문구와 모서리 값을 바꾸면 고객이 보는 버튼에 적용되는 과정을 자동 가이드로 보여줍니다.</p>
+        <ul><li>편집 버튼 문구 변경</li><li>편집 완료 문구 변경</li><li>모서리 스타일 조정</li><li>상품 상세 버튼 반영 확인</li></ul>
+      </div>
+      <div class="mb-live">
+        <div class="mb-live__head">쇼핑몰 편집 버튼 설정 <span>설정이 상품 상세 버튼에 바로 반영됩니다</span></div>
+        <div class="mb-live__body">
+          <div class="mb-style-tour mb-auto-demo" id="mbStyleTour">
+            <div class="mb-style-mock">
+              <div class="mb-style-panel">
+                <span class="mb-style-split-label">스토어어드민</span>
+                <h4>버튼 표시 설정</h4>
+                <label>편집 버튼 문구<span class="mb-style-field"><input id="mbEditLabel" value="편집하기"><i class="mb-style-field__caret" aria-hidden="true"></i></span></label>
+                <label>완료 문구<span class="mb-style-field"><input id="mbDoneLabel" value="편집완료"><i class="mb-style-field__caret" aria-hidden="true"></i></span></label>
+                <label>모서리<input id="mbRadius" type="range" min="0" max="24" value="8"></label>
+                <div class="mb-radius-live">모서리 <b id="mbRadiusLive">8</b> · 슬라이더가 움직이면 오른쪽 버튼에 바로 반영됩니다</div>
+              </div>
+              <div class="mb-cta-preview">
+                <span class="mb-style-split-label mb-style-split-label--front">스토어프론트</span>
+                <div class="mb-style-preview-set">
+                  <div class="mb-style-preview-item"><span>편집 전</span><div class="mb-editor-root"><div class="mb-editor-cta-slot mb-editor-cta-slot--main"><button type="button" class="mb-editor-cta mb-editor-cta--main" id="mbEditPreview"><span class="mb-editor-cta__main">편집하기</span></button></div></div></div>
+                  <div class="mb-style-preview-item"><span>편집 완료</span><div class="mb-editor-root"><div class="mb-editor-cta-slot mb-editor-cta-slot--main"><button type="button" class="mb-editor-cta mb-editor-cta--main is-done" id="mbDonePreview"><span class="mb-editor-cta__main">편집완료</span><span class="mb-editor-cta__sub">다시 편집하기</span></button></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mb-guide-callout"><span class="step" id="mbStyleStep">01</span><div><strong id="mbStyleTitle">편집 버튼 문구를 설정합니다</strong><p id="mbStyleDesc">안내가 진행되는 동안에도 직접 입력할 수 있습니다.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mb-flow-card">
+      <div class="mb-flow-copy">
+        <span class="no">05</span><h3>초보자도 쉽게 사용할 수 있는 어드민 페이지 가이드</h3>
+        <p>상점 어드민 각 설정 옆 <strong>사용방법</strong>을 누르면 짧은 가이드영상이 바로 안내합니다. 왼쪽 설정과 오른쪽 미리보기를 함께 보여 주어 처음 쓰는 분도 따라갈 수 있습니다.</p>
+        <ul><li>섹션별 사용방법 버튼</li><li>짧은 가이드영상으로 따라하는 안내</li><li>설정과 미리보기 분할 화면</li><li>치수·텍스트·이미지·후가공·칼선 지원</li></ul>
+      </div>
+      <div class="mb-live">
+        <div class="mb-live__head">스토어어드민 · 사용방법 가이드 <span>짧은 가이드영상으로 설정과 미리보기를 함께 확인</span></div>
+        <div class="mb-live__body">
+          <div class="mb-howto-tour mb-auto-demo" id="mbHowtoTour" data-step="idle" aria-label="사용방법 짧은 가이드영상">
+            <div class="mb-split-demo">
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label">스토어어드민</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-howto-admin" id="mbHowtoAdmin">
+                    <h4 class="page-title">상품 편집 설정</h4>
+                    <p class="page-desc">치수·가이드 영역을 맞춘 뒤 사용방법으로 바로 확인할 수 있습니다.</p>
+                    <div class="mb-howto-section" id="mbHowtoSection">
+                      <div class="mb-howto-section__head">
+                        <h5 class="mb-howto-section__title" id="mbHowtoTitle">치수 · 가이드 영역</h5>
+                        <span class="mb-howto-q" aria-hidden="true">?</span>
+                        <button type="button" class="mb-howto-btn" id="mbHowtoBtn">사용방법</button>
+                      </div>
+                      <div class="mb-howto-fields">
+                        <label>작업영역 가로<input value="50 mm" readonly tabindex="-1"></label>
+                        <label>작업영역 세로<input value="50 mm" readonly tabindex="-1"></label>
+                        <label>재단영역<input value="52 mm" readonly tabindex="-1"></label>
+                        <label>안전영역<input value="46 mm" readonly tabindex="-1"></label>
+                      </div>
+                      <div class="mb-howto-drag" id="mbHowtoDrag">영역 드래그 설정</div>
+                    </div>
+                  </div>
+                  <div class="mb-howto-banner" id="mbHowtoBanner">
+                    <div class="mb-howto-banner__step">Tip!</div>
+                    <div class="mb-howto-banner__title" id="mbHowtoTip">고객이 이미지나 텍스트 등을 배치할 영역을 설정할 수 있어요</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-split-pane mb-howto-right">
+                <div class="mb-split-pane__label mb-split-pane__label--front">미리보기</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-howto-preview" id="mbHowtoPreview">
+                    <div class="mb-howto-preview__bar">상품 미리보기 <span>작업영역 반영</span></div>
+                    <div class="mb-howto-canvas" id="mbHowtoCanvas">
+                      <img src="detail-assets/product-keyring.jpg" alt="커스텀 아크릴 키링" id="mbHowtoProduct">
+                      <div class="mb-howto-zone" id="mbHowtoZone">
+                        <span class="mb-howto-loupe mb-howto-loupe--tl" aria-hidden="true"></span>
+                        <span class="mb-howto-loupe mb-howto-loupe--br" aria-hidden="true"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="mb-demo-pointer" id="mbHowtoPointer" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M2 1.5v21l5.6-5.1 4.2 10 4.5-2-4.2-9.5H20z" fill="#fff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="mb-guide-callout"><span class="step" id="mbHowtoStep">01</span><div><strong id="mbHowtoCapTitle">사용방법 버튼을 누릅니다</strong><p id="mbHowtoCapDesc">짧은 가이드영상이 시작되며 설정 화면이 부분 확대됩니다.</p></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="mb-flow-card">
+      <div class="mb-flow-copy">
+        <span class="no">06</span><h3>기능 스위치로 편집기 버튼을 바로 켜고 끕니다</h3>
+        <p>상점 어드민에서 텍스트·칼선·이미지·후가공 스위치를 끄면 실시간 미리보기에서 해당 버튼이 사라지고, 켜면 다시 나타납니다.</p>
+        <ul><li>텍스트 / 칼선 / 이미지 / 후가공 스위치</li><li>ON이면 미리보기에 버튼 표시</li><li>OFF면 미리보기에서 즉시 숨김</li><li>고객 편집기 구성과 동기화</li></ul>
+      </div>
+      <div class="mb-live">
+        <div class="mb-live__head">스토어어드민 설정 → 실시간 미리보기 <span>스위치 ON/OFF가 버튼에 바로 반영됩니다</span></div>
+        <div class="mb-live__body">
+          <div class="mb-switch-tour mb-auto-demo" id="mbSwitchTour" data-key="text" data-on="1" aria-label="기능 스위치와 실시간 미리보기">
+            <div class="mb-split-demo">
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label">스토어어드민</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-switch-admin">
+                    <h4 class="page-title">편집기 기능 설정</h4>
+                    <p class="page-desc">섹션 스위치를 끄면 고객 편집기에서 해당 도구 버튼이 숨겨집니다.</p>
+                    <div class="mb-switch-list" id="mbSwitchList">
+                      <div class="mb-switch-row is-focus" data-key="text">
+                        <div class="mb-switch-row__meta"><span class="mb-switch-row__name">텍스트</span><span class="mb-switch-row__hint">문자 추가 · 폰트 · 색상</span></div>
+                        <label class="mb-switch is-on" data-switch="text"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span class="mb-switch__track"></span><span class="mb-switch__thumb"></span></label>
+                      </div>
+                      <div class="mb-switch-row" data-key="diecut">
+                        <div class="mb-switch-row__meta"><span class="mb-switch-row__name">칼선</span><span class="mb-switch-row__hint">바깥 · 1:1 · 고리만들기</span></div>
+                        <label class="mb-switch is-on" data-switch="diecut"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span class="mb-switch__track"></span><span class="mb-switch__thumb"></span></label>
+                      </div>
+                      <div class="mb-switch-row" data-key="image">
+                        <div class="mb-switch-row__meta"><span class="mb-switch-row__name">이미지</span><span class="mb-switch-row__hint">업로드 · AI 누끼 · 그림모음</span></div>
+                        <label class="mb-switch is-on" data-switch="image"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span class="mb-switch__track"></span><span class="mb-switch__thumb"></span></label>
+                      </div>
+                      <div class="mb-switch-row" data-key="postprocess">
+                        <div class="mb-switch-row__meta"><span class="mb-switch-row__name">후가공</span><span class="mb-switch-row__hint">박 · 서명란 · 전사</span></div>
+                        <label class="mb-switch is-on" data-switch="postprocess"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span class="mb-switch__track"></span><span class="mb-switch__thumb"></span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-split-pane">
+                <div class="mb-split-pane__label mb-split-pane__label--front">실시간 미리보기</div>
+                <div class="mb-split-pane__body">
+                  <div class="mb-switch-preview">
+                    <div class="mb-switch-preview__bar">실시간 미리보기 · 고객 편집기 <span id="mbSwitchPrevLabel">텍스트 ON</span></div>
+                    <div class="mb-editor-real" id="mbSwitchEditor">
+                      <div class="mb-editor-head">
+                        <div class="mb-editor-head-bar">
+                          <div class="mb-editor-head-title-slot"><button class="mb-editor-head-guide-toggle" type="button">가이드</button></div>
+                          <div class="mb-editor-head-bar-actions"><button class="mb-editor-head-save" type="button">디자인 저장</button></div>
+                        </div>
+                        <div class="mb-editor-head-tools mb-editor-head-tools--desktop" id="mbSwitchRail" aria-label="편집기 도구">
+                          <button type="button" class="mb-editor-icon-btn" data-keep="1" title="되돌리기"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="undo"></span><span class="mb-editor-icon-btn__label">되돌리기</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-keep="1" title="다시실행"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="redo"></span><span class="mb-editor-icon-btn__label">다시실행</span></button>
+                          <span class="mb-editor-head-divider" aria-hidden="true"></span>
+                          <button type="button" class="mb-editor-icon-btn" data-group="text" title="문자추가"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="text"></span><span class="mb-editor-icon-btn__label">문자추가</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-group="text" title="폰트선택"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="font"></span><span class="mb-editor-icon-btn__label">폰트</span></button>
+                          <span class="mb-editor-head-divider" data-group="text" aria-hidden="true"></span>
+                          <button type="button" class="mb-editor-icon-btn" data-group="image" title="이미지"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="image"></span><span class="mb-editor-icon-btn__label">이미지</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-group="image" title="AI 누끼"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="magicWand"></span><span class="mb-editor-icon-btn__label">AI 누끼</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-group="image" title="그림모음"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="clipart"></span><span class="mb-editor-icon-btn__label">그림모음</span></button>
+                          <span class="mb-editor-head-divider" data-group="image" aria-hidden="true"></span>
+                          <button type="button" class="mb-editor-icon-btn" data-group="diecut" title="칼선"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="diecutOutside"></span><span class="mb-editor-icon-btn__label">칼선</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-group="diecut" title="고리만들기"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="diecutKeyring"></span><span class="mb-editor-icon-btn__label">고리</span></button>
+                          <span class="mb-editor-head-divider" data-group="diecut" aria-hidden="true"></span>
+                          <button type="button" class="mb-editor-icon-btn" data-group="postprocess" title="박 적용"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="emboss"></span><span class="mb-editor-icon-btn__label">박</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-group="postprocess" title="서명란"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="signature"></span><span class="mb-editor-icon-btn__label">서명란</span></button>
+                          <button type="button" class="mb-editor-icon-btn" data-group="postprocess" title="전사"><span class="mb-editor-icon-btn__icon" aria-hidden="true" data-icon="transfer"></span><span class="mb-editor-icon-btn__label">전사</span></button>
+                        </div>
+                      </div>
+                      <div class="mb-editor-workspace">
+                        <div class="mb-editor-canvas-stack"><img src="detail-assets/product-keyring.jpg" alt=""></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="mb-demo-pointer" id="mbSwitchPointer" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M2 1.5v21l5.6-5.1 4.2 10 4.5-2-4.2-9.5H20z" fill="#fff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="mb-guide-callout"><span class="step" id="mbSwitchStep">01</span><div><strong id="mbSwitchCapTitle">텍스트 스위치를 확인합니다</strong><p id="mbSwitchCapDesc">ON이면 미리보기에 문자 버튼이 보이고, OFF면 사라집니다.</p></div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="mb-sec" aria-labelledby="mbDataTitle">
+    <div class="mb-sec__head">
+      <span class="mb-eyebrow">제작 데이터</span>
+      <h2 id="mbDataTitle">고객 디자인을 제작에 필요한 정보와 함께 확인하세요</h2>
+      <p class="mb-sec__desc">고객이 완성한 디자인만 따로 전달되는 것이 아니라, 상품과 주문을 구분할 수 있는 정보와 함께 관리됩니다.</p>
+    </div>
+    <div class="mb-data-card">
+      <div class="mb-data-top"><strong>주문별 제작 데이터</strong><span>주문과 디자인을 함께 확인</span></div>
+      <div class="mb-data-grid">
+        <div class="mb-data-row"><span>주문번호</span><b>20260804-001</b></div>
+        <div class="mb-data-row"><span>상품</span><b>커스텀 아크릴 키링</b></div>
+        <div class="mb-data-row"><span>선택 옵션</span><b>사이즈 · 부자재 · 후가공</b></div>
+        <div class="mb-data-row"><span>고객 디자인</span><b class="mb-status mb-status--good">완료</b></div>
+        <div class="mb-data-row"><span>주문 연결</span><b class="mb-status mb-status--good">연결됨</b></div>
+        <div class="mb-data-row"><span>제작 데이터</span><b>확인 가능</b></div>
+      </div>
+      <div class="mb-data-action"><div><strong>제작 데이터 다운로드</strong><div style="font-size:10.5px;color:#667085">관리자 주문 상세에서 디자인 데이터를 내려받습니다.</div></div><div class="mb-data-downloads"><button type="button">SVG 다운로드</button><button type="button" class="secondary">PDF 다운로드</button><button type="button" class="secondary">AI 다운로드</button></div></div>
+      <p class="mb-data-note">실제 화면은 설정과 상품에 따라 달라질 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="mb-sec" aria-labelledby="mbProductTitle">
+    <div class="mb-sec__head">
+      <span class="mb-eyebrow">적용 제품</span>
+      <h2 id="mbProductTitle">고객마다 디자인이 달라지는 제품에 적용하세요</h2>
+      <p class="mb-sec__desc">사진, 문구, 크기와 배치가 주문마다 달라지는 다양한 커스텀 제품에 활용할 수 있습니다.</p>
+    </div>
+    <div class="mb-products">
+      <article class="mb-product"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="5" r="2"/><path d="M12 7v3M6 10h12v10H6z"/></svg></div><h3>아크릴 키링·굿즈</h3><p>칼선과 안전 영역을 확인해야 하는 제품</p></article>
+      <article class="mb-product"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 16l5-5 3 3 4-4 4 4"/></svg></div><h3>스티커·포토카드·인쇄물</h3><p>사진과 문구가 주문마다 달라지는 제품</p></article>
+      <article class="mb-product"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/></svg></div><h3>폰케이스·생활용품</h3><p>제품 규격에 맞춘 이미지 배치가 필요한 제품</p></article>
+      <article class="mb-product"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4l4 2 4-2 4 4-3 3v9H7v-9L4 8z"/></svg></div><h3>의류·패브릭</h3><p>인쇄 위치와 크기 확인이 필요한 제품</p></article>
+      <article class="mb-product"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 18h14M7 18V9h10v9M9 9V6h6v3"/><path d="M12 3v3"/></svg></div><h3>케이크 토퍼·행사 상품</h3><p>이름과 문구를 고객별로 제작하는 제품</p></article>
+      <article class="mb-product"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v13H4zM8 7V4h8v3"/><path d="M9 12h6"/></svg></div><h3>기타 주문제작 상품</h3><p>고객 디자인 파일과 주문 옵션을 함께 확인해야 하는 제품</p></article>
+    </div>
+  </section>
+
+  <section class="mb-final" aria-labelledby="mbFinalTitle">
+    <div class="mb-final__logo"><img src="detail-assets/logo.png" alt="MakerBridge"></div>
+    <h2 id="mbFinalTitle">커스텀 제품 판매,<br>시안 작업부터 줄여보세요</h2>
+    <p>고객은 직접 디자인하고, 판매자는 주문과 연결된 제작 데이터를 확인합니다. 지금 판매 중인 커스텀 제품부터 메이커브릿지에 연결해 보세요.</p>
+    <div class="mb-actions"><a class="mb-btn mb-btn--primary" href="../../../work/makerbridge.html">포트폴리오로 돌아가기</a></div>
+  </section>
+  <footer class="mb-note"><strong>MakerBridge</strong><br>카페24 커스텀 제품용 디자인 에디터 및 제작 데이터 관리<br><br>메이커브릿지는 제품을 직접 출력하거나 생산하는 서비스가 아닙니다.<br>제공 기능과 화면은 상품 설정 및 이용 환경에 따라 달라질 수 있습니다.</footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var ICONS={
+    reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 13.5-5.7"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.5 5.7"/><path d="M4 20v-5h5"/></svg>',
+    undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 7H5v4"/><path d="M5 11c1.5-3 4.5-5 8-5a6 6 0 0 1 6 6 6 6 0 0 1-6 6H9"/></svg>',
+    redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 7h4v4"/><path d="M19 11c-1.5-3-4.5-5-8-5a6 6 0 0 0-6 6 6 6 0 0 0 6 6h2"/></svg>',
+    delete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/></svg>',
+    alignLeft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4v16"/><rect x="9" y="7" width="10" height="10" rx="1"/></svg>',
+    alignCenterX:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16"/><rect x="5" y="7" width="14" height="10" rx="1"/></svg>',
+    alignRight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 4v16"/><rect x="5" y="7" width="10" height="10" rx="1"/></svg>',
+    alignTop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16"/><rect x="7" y="9" width="10" height="10" rx="1"/></svg>',
+    alignCenterY:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/><rect x="7" y="5" width="10" height="14" rx="1"/></svg>',
+    alignBottom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16"/><rect x="7" y="5" width="10" height="10" rx="1"/></svg>',
+    flipH:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v16"/><path d="M7 8L4 12l3 4"/><path d="M17 8l3 4-3 4"/></svg>',
+    flipV:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/><path d="M8 7l4-3 4 3"/><path d="M8 17l4 3 4-3"/></svg>',
+    bringForward:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="11" height="8" rx="1"/><rect x="8" y="5" width="11" height="8" rx="1"/><path d="M13.5 3v3M12 4.5h3"/></svg>',
+    sendBackward:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="5" width="11" height="8" rx="1"/><rect x="5" y="11" width="11" height="8" rx="1"/><path d="M13.5 18v-3M12 16.5h3"/></svg>',
+    text:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5h11M12 6.5v11M8.5 17.5h7"/></svg>',
+    image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 16l4.5-4.5 3 3L16 10l4 4"/></svg>',
+    clipart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15l2.5-3 2 2.5L14 11l3 4"/><circle cx="9" cy="9" r="1.2"/></svg>',
+    magicWand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l.8 2.2L15 6l-2.2.8L12 9l-.8-2.2L9 6l2.2-.8L12 3zM18 10l.65 1.65L20.3 12l-1.65.65L18 14.3l-.65-1.65L15.7 12l1.65-.35L18 10zM8 11l1.15 3.35L12.5 15.5l-3.35 1.15L8 20l-1.15-3.35L3.5 15.5l3.35-1.15L8 11z"/></svg>',
+    diecut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2" stroke-dasharray="3 2"/></svg>',
+    diecutOutside:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8.5" y="8.5" width="7" height="7" rx="1"/><rect x="4.5" y="4.5" width="15" height="15" rx="1.5" stroke-dasharray="3 2"/></svg>',
+    diecutSame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>',
+    diecutClear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="1.5" stroke-dasharray="3 2"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+    diecutKeyring:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"><rect x="5" y="10" width="14" height="11" rx="1.5"/><path d="M9 10V7.2A2.2 2.2 0 0 1 11.2 5h1.6A2.2 2.2 0 0 1 15 7.2V10"/><circle cx="12" cy="7.5" r="2.6"/></svg>',
+    diecutKeyringClear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="1.5" stroke-dasharray="3 2"/><path d="M9 10V7.2A2.2 2.2 0 0 1 11.2 5h1.6A2.2 2.2 0 0 1 15 7.2V10" stroke-dasharray="3 2"/><circle cx="12" cy="7.5" r="2.6" stroke-dasharray="3 2"/><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke-width="2.2"/></svg>',
+    emboss:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/><path d="M7 3v2M12 3v2M17 3v2M7 19v2M12 19v2M17 19v2"/></svg>',
+    signature:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="14" width="16" height="5" rx="1"/><path d="M6 16c2-2 4-1 6 0s4 2 6 0"/></svg>',
+    transfer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><text x="12" y="14.6" text-anchor="middle" font-size="8" font-family="Arial" font-weight="700" fill="currentColor" stroke="none">123</text></svg>',
+    font:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18V6h4l4 12"/><path d="M8 12h4"/><path d="M16 18V6h4"/></svg>'
+  };
+  var TOOLS=[
+    ['alignLeft','왼쪽','작업 영역의 왼쪽 기준선에 맞춥니다.','is-left'],
+    ['alignCenterX','가운데','선택 요소를 가로 중앙에 맞춥니다.','is-center-x'],
+    ['alignRight','오른쪽','작업 영역의 오른쪽 기준선에 맞춥니다.','is-right'],
+    ['alignTop','위','선택 요소를 위쪽 기준에 맞춥니다.','is-top'],
+    ['alignCenterY','중앙','선택 요소를 세로 중앙에 맞춥니다.','is-center-y'],
+    ['alignBottom','아래','선택 요소를 아래쪽 기준에 맞춥니다.','is-bottom'],
+    ['flipH','좌우반전','선택한 이미지나 요소를 좌우로 반전합니다.','is-flip-h'],
+    ['flipV','상하반전','선택한 이미지나 요소를 상하로 반전합니다.','is-flip-v'],
+    ['bringForward','앞으로','겹친 요소를 한 단계 앞으로 보냅니다.','is-front'],
+    ['sendBackward','뒤로','겹친 요소를 한 단계 뒤로 보냅니다.','is-back'],
+    ['reset','처음으로','작업 영역의 고객 요소를 모두 비워 처음 상태로 되돌립니다.','is-empty'],
+    ['undo','되돌리기','바로 이전 편집을 취소합니다.','is-left'],
+    ['redo','다시실행','취소한 편집을 다시 적용합니다.','is-right'],
+    ['delete','삭제','선택한 요소를 작업 영역에서 삭제합니다.','is-delete'],
+    ['text','문자추가','고객이 원하는 문구를 작업 영역에 추가합니다.','is-text'],
+    ['font','폰트선택','폰트를 선택하고 글자 크기를 작업에 맞게 조절합니다.','is-font is-font-size'],
+    ['image','이미지','고객 사진이나 로고를 작업 영역에 배치합니다.','is-image'],
+    ['magicWand','AI 누끼','업로드 이미지의 배경을 제거해 투명 배경 결과로 바꿉니다.','is-ai'],
+    ['clipart','그림모음','관리자가 준비한 그림모음에서 요소를 골라 작업 영역에 추가합니다.','is-clipart'],
+    ['diecutSame','칼선 만들기','선택 요소 윤곽을 따라 칼선을 만듭니다.','is-effect'],
+    ['diecutOutside','바깥 2.5mm','선택 윤곽 바깥쪽에 2.5mm 칼선 여백을 적용합니다.','is-effect'],
+    ['diecutKeyring','고리만들기','키링 제작에 필요한 고리 영역을 칼선에 추가합니다.','is-effect is-keyring'],
+    ['diecutKeyringClear','고리 해제','적용된 고리 영역만 제거하고 칼선은 유지합니다.','is-effect'],
+    ['diecutClear','칼선 해제','현재 적용한 빨간 칼선을 작업 영역에서 제거합니다.','is-image'],
+    ['emboss','박 적용','선택한 글자에 금박·은박·동박 효과가 적용됩니다.','is-foil'],
+    ['signature','서명란','서명이나 필기 영역을 설정된 규격으로 추가합니다.','is-signature'],
+    ['transfer','전사','Courier 숫자 영역에 금·은·먹 전사 색상이 적용됩니다.','is-transfer']
+  ];
+  var rail=document.getElementById('mbToolRail');
+  var obj=document.getElementById('mbDemoObject');
+  var title=document.getElementById('mbToolTitle');
+  var desc=document.getElementById('mbToolDesc');
+  var index=document.getElementById('mbToolIndex');
+  var context=document.getElementById('mbToolContext');
+  var editorDemo=document.getElementById('mbEditorDemo');
+  var current=0,timer=null,effectTimer=null,editorVisible=false;
+  var foilVariant=0,transferVariant=0;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FOIL_CLASSES=['is-foil','is-foil is-foil-silver','is-foil is-foil-copper'];
+  var TRANSFER_CLASSES=['is-transfer','is-transfer is-transfer-silver','is-transfer is-transfer-black'];
+  var FOIL_COLORS=['#c9a227','#a8a8a8','#1a1a1a'];
+  function clearEffectTimer(){if(effectTimer){clearInterval(effectTimer);effectTimer=null}}
+
+  function iconBtnHtml(key,label,on){
+    return '<button type="button" class="mb-editor-icon-btn'+(on?' is-on is-active':'')+'" title="'+label+'"><span class="mb-editor-icon-btn__icon" aria-hidden="true">'+(ICONS[key]||'')+'</span><span class="mb-editor-icon-btn__label">'+label+'</span></button>';
+  }
+  function headDivider(){return '<span class="mb-editor-head-divider" aria-hidden="true"></span>';}
+  var orderRail=document.getElementById('mbOrderToolRail');
+  if(orderRail){
+    orderRail.innerHTML=
+      iconBtnHtml('undo','되돌리기',false)+
+      iconBtnHtml('redo','다시실행',false)+
+      headDivider()+
+      iconBtnHtml('text','문자추가',false)+
+      iconBtnHtml('image','이미지',false)+
+      iconBtnHtml('clipart','그림모음',false)+
+      headDivider()+
+      iconBtnHtml('diecutOutside','칼선',false)+
+      iconBtnHtml('diecutKeyring','고리',false)+
+      iconBtnHtml('emboss','박',true);
+  }
+  function buildDiecutPanel(active){
+    var makeOn=active==='same', outOn=active==='outside', krOn=active==='keyring', krClearOn=active==='keyringClear', clearOn=active==='clear';
+    var keyringEnabled=krOn||krClearOn;
+    return '<div class="mb-tool-panel mb-editor-diecut-panel--demo"><div class="mb-tool-panel__title">칼선 <span class="mb-tool-panel__hint">편집기 버튼</span></div>'+
+      '<div class="mb-editor-diecut-buttons">'+
+      iconBtnHtml('diecutSame','칼선 만들기',makeOn)+
+      iconBtnHtml('diecutOutside','바깥 2.5mm',outOn)+
+      iconBtnHtml('diecutClear','칼선 해제',clearOn)+
+      iconBtnHtml('diecutKeyring','고리만들기',krOn)+
+      iconBtnHtml('diecutKeyringClear','고리 해제',krClearOn)+
+      '</div>'+
+      '<div class="mb-editor-diecut-panel-actions mb-editor-diecut-panel-actions--with-keyring">'+
+      '<button type="button" class="mb-editor-diecut-action-btn'+(krOn?' is-active is-applied':'')+'"'+(clearOn?' disabled':'')+'>고리만들기</button>'+
+      '<button type="button" class="mb-editor-diecut-action-btn'+(krClearOn?' is-ready':'')+'"'+(keyringEnabled?'':' disabled')+'>고리 해제</button>'+
+      '</div></div>';
+  }
+
+  function renderToolContext(key){
+    if(!context)return;
+    if(key==='diecutSame'){context.innerHTML=buildDiecutPanel('same');return;}
+    if(key==='diecutOutside'){context.innerHTML=buildDiecutPanel('outside');return;}
+    if(key==='diecutKeyring'){context.innerHTML=buildDiecutPanel('keyring');return;}
+    if(key==='diecutKeyringClear'){context.innerHTML=buildDiecutPanel('keyringClear');return;}
+    if(key==='diecutClear'){context.innerHTML=buildDiecutPanel('clear');return;}
+    var panels={
+      flipH:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">좌우반전 <span class="mb-tool-panel__hint">선택 요소</span></div><div class="mb-upload-zone">가로축 기준으로 이미지를 뒤집습니다</div></div>',
+      flipV:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">상하반전 <span class="mb-tool-panel__hint">선택 요소</span></div><div class="mb-upload-zone">세로축 기준으로 이미지를 뒤집습니다</div></div>',
+      bringForward:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">레이어 앞으로 <span class="mb-tool-panel__hint">한 단계</span></div><div class="mb-upload-zone">선택 요소를 겹친 요소보다 위에 표시</div></div>',
+      sendBackward:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">레이어 뒤로 <span class="mb-tool-panel__hint">한 단계</span></div><div class="mb-upload-zone">선택 요소를 겹친 요소보다 아래에 표시</div></div>',
+      reset:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">캔버스 초기화 <span class="mb-tool-panel__hint">처음으로</span></div><div class="mb-upload-zone">추가한 문자·이미지가 모두 비워졌습니다</div></div>',
+      undo:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">편집 기록 <span class="mb-tool-panel__hint">되돌리기</span></div><div class="mb-upload-zone">직전 이동을 취소해 이전 위치로 복원</div></div>',
+      redo:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">편집 기록 <span class="mb-tool-panel__hint">다시실행</span></div><div class="mb-upload-zone">취소했던 이동을 캔버스에 다시 적용</div></div>',
+      delete:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">선택 요소 삭제 <span class="mb-tool-panel__hint">Delete</span></div><div class="mb-upload-zone">선택한 요소가 캔버스에서 제거됩니다</div></div>',
+      text:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">문자 <span class="mb-tool-panel__hint">텍스트 도구</span></div><div class="mb-editor-toolbar-row--text"><span class="mb-actual-tool"><button type="button">T&nbsp; 문자추가</button></span><span class="mb-actual-tool">폰트<select class="mb-editor-tool-select--font"><option>기본폰트</option></select></span></div><div class="mb-editor-size-tool"><span style="font-size:8px">크기</span><input type="range" value="28"><output>28</output></div></div>',
+      font:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">폰트·크기 <span class="mb-tool-panel__hint">글꼴 선택</span></div><select class="mb-editor-tool-select--font" style="width:100%"><option>기본 폰트</option></select><div class="mb-font-menu"><span>기본폰트</span><span class="is-selected">고딕체</span><span>명조체</span><span>손글씨</span></div><div class="mb-editor-size-tool" style="margin-top:7px"><span style="font-size:8px">크기</span><input type="range" value="52"><output>52 pt</output></div></div>',
+      image:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">이미지 <span class="mb-tool-panel__hint">이미지 도구</span></div><div class="mb-editor-media-col__tools"><span class="mb-actual-tool"><button type="button">▧ 이미지</button></span><span class="mb-actual-tool"><button type="button">✦ AI 누끼</button></span><span class="mb-actual-tool"><button type="button">▣ 그림모음</button></span></div><div class="mb-upload-zone" style="margin-top:7px">파일 선택 → 작업 영역에 배치</div></div>',
+      magicWand:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">AI 누끼 예시 <span class="mb-tool-panel__hint">배경 제거</span></div><div class="mb-ai-compare"><div class="mb-ai-frame before"><span class="mb-ai-subject">원본</span></div><b>→</b><div class="mb-ai-frame after"><span class="mb-ai-subject">완료</span></div></div></div>',
+      clipart:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">무료 디자인 <span class="mb-tool-panel__hint">그림모음</span></div><div class="mb-clipart-mini"><button type="button">★</button><button type="button">♥</button><button type="button">●</button><button type="button">✿</button></div></div>',
+      emboss:'',
+      signature:'<div class="mb-tool-panel"><div class="mb-tool-panel__title">서명란 <span class="mb-tool-panel__hint">규격 선택</span></div><div class="mb-post-options"><button>46×6</button><button class="is-selected">51×6</button><button>57×8</button></div></div>',
+      transfer:''
+    };
+    if(key==='emboss'){renderFoilPanel(foilVariant);return;}
+    if(key==='transfer'){renderTransferPanel(transferVariant);return;}
+    context.innerHTML=panels[key]||'';
+  }
+  function renderFoilPanel(v){
+    if(!context)return;
+    var labels=['금박','은박','동박'], sw=['gold','silver','copper'];
+    context.innerHTML='<div class="mb-tool-panel"><div class="mb-tool-panel__title">후가공 <span class="mb-tool-panel__hint">박 그라디언트</span></div>'+
+      '<div class="mb-foil-swatches">'+sw.map(function(s,i){return '<button type="button" class="mb-foil-swatch mb-foil-swatch--'+s+(i===v?' is-selected':'')+'">'+labels[i]+'</button>'}).join('')+'</div>'+
+      '<div class="mb-post-options" style="margin-top:6px">'+labels.map(function(l,i){return '<button type="button"'+(i===v?' class="is-selected"':'')+'>'+l+'</button>'}).join('')+'</div></div>';
+  }
+  function renderTransferPanel(v){
+    if(!context)return;
+    var labels=['금전사','은전사','먹전사'];
+    context.innerHTML='<div class="mb-tool-panel"><div class="mb-tool-panel__title">전사 <span class="mb-tool-panel__hint">숫자 영역</span></div>'+
+      '<div class="mb-post-options">'+labels.map(function(l,i){return '<button type="button"'+(i===v?' class="is-selected"':'')+'>'+l+'</button>'}).join('')+'</div>'+
+      '<div class="mb-transfer-preview" style="color:'+FOIL_COLORS[v]+'">1234 · 5678</div></div>';
+  }
+  function applyDemoArt(cls){if(obj)obj.className='mb-demo-art'+(cls?' '+cls:'')}
+  function selectTool(i,manual){
+    current=(i+TOOLS.length)%TOOLS.length;
+    var t=TOOLS[current];
+    clearEffectTimer();
+    Array.prototype.forEach.call(rail.querySelectorAll('.mb-editor-icon-btn'),function(btn,n){btn.classList.toggle('is-on',n===current);btn.setAttribute('aria-selected',n===current?'true':'false')});
+    if(t[0]==='emboss'){
+      foilVariant=0;
+      applyDemoArt(FOIL_CLASSES[0]);
+      renderToolContext('emboss');
+      if(!reduced){
+        effectTimer=setInterval(function(){
+          if(!editorVisible)return;
+          foilVariant=(foilVariant+1)%FOIL_CLASSES.length;
+          applyDemoArt(FOIL_CLASSES[foilVariant]);
+          renderFoilPanel(foilVariant);
+        },1100);
+      }
+    }else if(t[0]==='transfer'){
+      transferVariant=0;
+      applyDemoArt(TRANSFER_CLASSES[0]);
+      renderToolContext('transfer');
+      if(!reduced){
+        effectTimer=setInterval(function(){
+          if(!editorVisible)return;
+          transferVariant=(transferVariant+1)%TRANSFER_CLASSES.length;
+          applyDemoArt(TRANSFER_CLASSES[transferVariant]);
+          renderTransferPanel(transferVariant);
+        },1100);
+      }
+    }else{
+      applyDemoArt(t[3]||'');
+      renderToolContext(t[0]);
+    }
+    title.textContent=t[1];desc.textContent=t[2];index.textContent=(current+1)+' / '+TOOLS.length;
+    var active=rail.querySelectorAll('.mb-editor-icon-btn')[current];
+    if(active&&editorVisible){
+      var target=active.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+      rail.scrollTo({left:Math.max(0,target),behavior:reduced?'auto':'smooth'});
+    }
+    if(manual) startAuto();
+  }
+  function startAuto(){
+    if(timer)clearInterval(timer);
+    if(!reduced)timer=setInterval(function(){if(!document.hidden&&editorVisible)selectTool(current+1,false)},3200);
+  }
+  if(rail&&obj){
+    rail.innerHTML=TOOLS.map(function(t,i){return '<button type="button" class="mb-editor-icon-btn" role="tab" aria-selected="false" data-tool="'+i+'" title="'+t[1]+'"><span class="mb-editor-icon-btn__icon" aria-hidden="true">'+(ICONS[t[0]]||'')+'</span><span class="mb-editor-icon-btn__label">'+t[1]+'</span></button>'}).join('');
+    rail.addEventListener('click',function(e){var b=e.target.closest('.mb-editor-icon-btn');if(b)selectTool(Number(b.getAttribute('data-tool')),true)});
+    var prevBtn=document.getElementById('mbToolPrev');
+    var nextBtn=document.getElementById('mbToolNext');
+    if(prevBtn)prevBtn.addEventListener('click',function(){selectTool(current-1,true)});
+    if(nextBtn)nextBtn.addEventListener('click',function(){selectTool(current+1,true)});
+    selectTool(0,false);startAuto();
+  }
+
+  var demos=Array.prototype.slice.call(document.querySelectorAll('.mb-auto-demo'));
+  var demoVisibility=new Map();
+  function setPlaying(el,on){
+    demoVisibility.set(el,on);
+    el.classList.toggle('is-playing',on&&!reduced);
+    if(el===editorDemo){
+      editorVisible=on;
+      if(on)startAuto();
+    }
+  }
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){setPlaying(entry.target,entry.isIntersecting)});
+    },{threshold:[0,.01,.08,.2],rootMargin:'120px 0px 120px 0px'});
+    demos.forEach(function(el){observer.observe(el)});
+  }else{
+    demos.forEach(function(el){setPlaying(el,true)});
+  }
+  // 로컬 미리보기/짧은 뷰포트에서도 데모가 바로 돌아가게 초기 재생
+  demos.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight+160&&r.bottom>-160)setPlaying(el,true);
+  });
+
+  var connectTour=document.getElementById('mbConnectTour');
+  var connectCell=document.getElementById('mbConnectCell');
+  var connectNotice=document.getElementById('mbConnectNotice');
+  var connectStep=document.getElementById('mbConnectStep');
+  var connectTitle=document.getElementById('mbConnectTitle');
+  var connectDesc=document.getElementById('mbConnectDesc');
+  var connectBadge=document.getElementById('mbConnectBadge');
+  var connectCtaRoot=document.getElementById('mbConnectCtaRoot');
+  var connectPointer=document.getElementById('mbConnectPointer');
+  var connectPhase=-1;
+  var CONNECT_CTA_SLOT='<div class="mb-connect-cta-slot" id="mbConnectCtaEmpty" aria-hidden="true"></div>';
+  var CONNECT_CTA_HTML='<div class="mb-editor-cta-slot mb-editor-cta-slot--main" id="mbConnectCtaSlot"><button type="button" class="mb-editor-cta mb-editor-cta--main" id="mbConnectEditBtn"><span class="mb-editor-cta__main">편집하기</span><span class="mb-editor-cta__sub">다시 편집하기</span></button></div>';
+  function setConnectCta(mode){
+    // mode: 'off' | 'slot' | 'btn'
+    if(!connectCtaRoot)return;
+    if(mode==='btn'){
+      if(!document.getElementById('mbConnectCtaSlot'))connectCtaRoot.innerHTML=CONNECT_CTA_HTML;
+    }else if(mode==='slot'){
+      if(!document.getElementById('mbConnectCtaEmpty')||document.getElementById('mbConnectCtaSlot'))connectCtaRoot.innerHTML=CONNECT_CTA_SLOT;
+    }else{
+      connectCtaRoot.innerHTML='';
+    }
+  }
+  function ensureTargetVisible(target){
+    if(!target)return;
+    var pane=target.closest('.mb-split-pane__body');
+    if(pane){
+      var pr=pane.getBoundingClientRect();
+      var tr=target.getBoundingClientRect();
+      if(tr.top<pr.top||tr.bottom>pr.bottom){
+        pane.scrollTop+=tr.top-pr.top-(pr.height-tr.height)/2;
+      }
+    }
+  }
+  function placePointer(target){
+    if(!connectPointer||!target||!connectTour)return;
+    ensureTargetVisible(target);
+    var host=connectTour.querySelector('.mb-split-demo')||connectTour;
+    var hr=host.getBoundingClientRect();
+    var tr=target.getBoundingClientRect();
+    // SVG tip near (2,2): put tip on button center
+    connectPointer.style.left=Math.round(tr.left-hr.left+tr.width*0.5-2)+'px';
+    connectPointer.style.top=Math.round(tr.top-hr.top+tr.height*0.5-2)+'px';
+    connectPointer.style.opacity='1';
+  }
+  function hidePointer(){
+    if(connectPointer)connectPointer.style.opacity='0';
+  }
+  function renderConnect(phase){
+    if(!connectTour||phase===connectPhase)return;
+    connectPhase=phase;
+    var connected=phase>=1;
+    connectTour.setAttribute('data-step',phase===0?'connect':'right');
+    connectNotice.classList.toggle('is-on',connected);
+    if(connectBadge){connectBadge.textContent=connected?'편집 준비됨':'대기';connectBadge.className='badge '+(connected?'done':'wait');}
+    connectCell.innerHTML=connected?'<a class="btn small" href="#mbConnectTour" id="mbConnectEditSettings">설정 수정</a><div class="stat-note">커스텀 아크릴 키링</div>':'<form><select aria-label="상품 종류"><option>아크릴 키링·굿즈</option></select><button class="btn small" type="button" id="mbConnectBtn">연결</button></form>';
+    setConnectCta(phase===0?'off':phase===1?'slot':'btn');
+    connectStep.textContent=phase===0?'01':phase===1?'02':'03';
+    connectTitle.textContent=
+      phase===0?'왼쪽 스토어어드민에서 연결을 누릅니다':
+      phase===1?'연결됐습니다. 편집하기 자리만 비어 있습니다':
+      '빈 자리에 편집하기 버튼이 생깁니다';
+    connectDesc.textContent=
+      phase===0?'상품 종류를 고른 뒤 연결을 누릅니다.':
+      phase===1?'왼쪽이 흐려지고, 오른쪽 담기·구매하기 위에 점선 빈 버튼 자리가 보입니다.':
+      '그 자리에 편집하기 버튼이 나타납니다.';
+    requestAnimationFrame(function(){
+      if(phase===0){
+        var btn=document.getElementById('mbConnectBtn');
+        if(btn)placePointer(btn);
+      }else if(phase===1){
+        hidePointer();
+      }else{
+        var cta=document.getElementById('mbConnectEditBtn');
+        if(cta)placePointer(cta);
+      }
+    });
+  }
+  renderConnect(0);
+  setInterval(function(){
+    if(!connectTour||!demoVisibility.get(connectTour))return;
+    // 0: 연결 2.4초 → 1: 점선 빈 버튼 자리 2.8초 → 2: 편집하기 생성 2.8초
+    var cycle=Date.now()%8000;
+    renderConnect(cycle<2400?0:cycle<5200?1:2);
+  },200);
+  window.addEventListener('resize',function(){if(connectPhase>=0){var p=connectPhase;connectPhase=-1;renderConnect(p);}});
+
+  var orderTour=document.getElementById('mbOrderTour');
+  var orderStep=document.getElementById('mbOrderStep');
+  var orderTitle=document.getElementById('mbOrderTitle');
+  var orderDesc=document.getElementById('mbOrderDesc');
+  var createdOrder=document.getElementById('mbCreatedOrder');
+  var orderFrontCta=document.getElementById('mbOrderFrontCta');
+  var orderFrontLabel=document.getElementById('mbOrderFrontLabel');
+  var orderPointer=document.getElementById('mbOrderPointer');
+  var orderLeftPointer=document.getElementById('mbOrderLeftPointer');
+  var orderCustomerStack=document.getElementById('mbOrderCustomerStack');
+  var orderEditorLayer=document.getElementById('mbOrderEditorLayer');
+  var orderAdmin=document.getElementById('mbOrderAdmin');
+  var designViewBtn=document.getElementById('mbDesignViewBtn');
+  var orderSaveBtn=document.getElementById('mbOrderSaveBtn');
+  var orderPhase=-1;
+  function placePointerIn(host,pointer,target){
+    if(!pointer||!host||!target){if(pointer)pointer.style.opacity='0';return;}
+    var pane=target.closest('.mb-split-pane__body');
+    if(pane){
+      var pr=pane.getBoundingClientRect();
+      var tr=target.getBoundingClientRect();
+      if(tr.top<pr.top||tr.bottom>pr.bottom)pane.scrollTop+=tr.top-pr.top-(pr.height-tr.height)/2;
+    }
+    var hr=host.getBoundingClientRect();
+    var br=target.getBoundingClientRect();
+    pointer.style.left=Math.round(br.left-hr.left+br.width*0.5-2)+'px';
+    pointer.style.top=Math.round(br.top-hr.top+br.height*0.5-2)+'px';
+    pointer.style.opacity='1';
+  }
+  function placeOrderPointer(target){placePointerIn(orderAdmin,orderPointer,target);}
+  function placeOrderLeftPointer(target){placePointerIn(orderCustomerStack,orderLeftPointer,target);}
+  function renderOrder(phase){
+    if(!orderTour||phase===orderPhase)return;
+    orderPhase=phase;
+    var names=['front','editor','done','orders','view'];
+    orderTour.setAttribute('data-step',names[phase]);
+    if(orderEditorLayer)orderEditorLayer.setAttribute('aria-hidden',phase===1?'false':'true');
+    if(orderFrontCta){
+      orderFrontCta.classList.toggle('is-done',phase>=2);
+      if(orderFrontLabel)orderFrontLabel.textContent=phase>=2?'편집완료':'편집하기';
+    }
+    if(createdOrder)createdOrder.classList.toggle('is-new',phase>=3);
+    orderStep.textContent='0'+(phase+1);
+    orderTitle.textContent=
+      phase===0?'왼쪽 상품상세에서 편집하기를 누릅니다':
+      phase===1?'편집기가 열리면 디자인 저장을 누릅니다':
+      phase===2?'편집기가 닫히고 편집완료 버튼으로 바뀝니다':
+      phase===3?'오른쪽 스토어어드민 제작현황에서 디자인 보기를 누릅니다':
+      '저장한 디자인이 제작현황 미리보기에 그대로 뜹니다';
+    orderDesc.textContent=
+      phase===0?'먼저 스토어프론트에서 편집하기를 선택합니다.':
+      phase===1?'고객 편집기에서 디자인을 마무리하고 저장합니다.':
+      phase===2?'저장이 끝나면 상품상세로 돌아와 편집완료 상태가 됩니다.':
+      phase===3?'왼쪽은 잠시 어두워지고, 오른쪽 어드민 안내가 시작됩니다.':
+      '주문과 연결된 고객 디자인(문구·금박·칼선·고리)을 확인합니다.';
+    requestAnimationFrame(function(){
+      if(phase===0&&orderFrontCta){
+        if(orderPointer)orderPointer.style.opacity='0';
+        placeOrderLeftPointer(orderFrontCta);
+      }else if(phase===1&&orderSaveBtn){
+        if(orderPointer)orderPointer.style.opacity='0';
+        placeOrderLeftPointer(orderSaveBtn);
+      }else if(phase===2){
+        if(orderLeftPointer)orderLeftPointer.style.opacity='0';
+        if(orderPointer)orderPointer.style.opacity='0';
+      }else if(phase===3||phase===4){
+        if(orderLeftPointer)orderLeftPointer.style.opacity='0';
+        if(designViewBtn)placeOrderPointer(designViewBtn);
+      }else{
+        if(orderLeftPointer)orderLeftPointer.style.opacity='0';
+        if(orderPointer)orderPointer.style.opacity='0';
+      }
+    });
+  }
+  renderOrder(0);
+  setInterval(function(){
+    if(!orderTour||!demoVisibility.get(orderTour))return;
+    var cycle=Date.now()%16000;
+    renderOrder(cycle<2800?0:cycle<5600?1:cycle<8200?2:cycle<11600?3:4);
+  },250);
+
+  var editLabel=document.getElementById('mbEditLabel');
+  var doneLabel=document.getElementById('mbDoneLabel');
+  var radius=document.getElementById('mbRadius');
+  var preview=document.getElementById('mbEditPreview');
+  var donePreview=document.getElementById('mbDonePreview');
+  var styleTour=document.getElementById('mbStyleTour');
+  var styleStep=document.getElementById('mbStyleStep');
+  var styleTitle=document.getElementById('mbStyleTitle');
+  var styleDesc=document.getElementById('mbStyleDesc');
+  var styleFocused=false,stylePhase=-1,styleTypeTimer=null;
+  var radiusLive=document.getElementById('mbRadiusLive');
+  var STYLE_EDIT_TEXT='직접 디자인하기';
+  var STYLE_DONE_TEXT='디자인 저장완료';
+  var styleMeasure=document.createElement('span');
+  styleMeasure.setAttribute('aria-hidden','true');
+  styleMeasure.style.cssText='position:absolute;visibility:hidden;white-space:pre;top:-9999px;left:-9999px;';
+  document.body.appendChild(styleMeasure);
+  function clearStyleTyping(){
+    if(styleTypeTimer){clearInterval(styleTypeTimer);styleTypeTimer=null;}
+    Array.prototype.forEach.call(document.querySelectorAll('.mb-style-field.is-typing'),function(el){el.classList.remove('is-typing')});
+  }
+  function placeStyleCaret(input){
+    if(!input)return;
+    var field=input.closest('.mb-style-field');
+    var caret=field&&field.querySelector('.mb-style-field__caret');
+    if(!field||!caret)return;
+    var cs=window.getComputedStyle(input);
+    styleMeasure.style.font=cs.font;
+    styleMeasure.style.letterSpacing=cs.letterSpacing;
+    styleMeasure.textContent=input.value||'';
+    var pad=parseFloat(cs.paddingLeft)||0;
+    var left=pad+styleMeasure.offsetWidth+1;
+    var max=input.clientWidth-pad-2;
+    caret.style.left=Math.max(pad,Math.min(left,max))+'px';
+  }
+  function syncPreview(){
+    if(!preview||!donePreview)return;
+    var main=preview.querySelector('.mb-editor-cta__main');
+    var doneMain=donePreview.querySelector('.mb-editor-cta__main');
+    main.textContent=editLabel.value||'편집하기';
+    doneMain.textContent=doneLabel.value||'편집완료';
+    preview.style.borderRadius=radius.value+'px';
+    donePreview.style.borderRadius=radius.value+'px';
+    if(radiusLive)radiusLive.textContent=radius.value;
+  }
+  function typeInto(input,text){
+    clearStyleTyping();
+    if(!input)return;
+    if(reduced||styleFocused){input.value=text;syncPreview();return;}
+    input.value='';
+    syncPreview();
+    var field=input.closest('.mb-style-field');
+    if(field)field.classList.add('is-typing');
+    placeStyleCaret(input);
+    var i=0;
+    styleTypeTimer=setInterval(function(){
+      if(styleFocused){clearStyleTyping();return;}
+      i+=1;
+      input.value=text.slice(0,i);
+      placeStyleCaret(input);
+      syncPreview();
+      if(i>=text.length)clearStyleTyping();
+    },85);
+  }
+  function renderStyle(phase){
+    if(!styleTour||styleFocused||phase===stylePhase)return;
+    stylePhase=phase;
+    styleTour.setAttribute('data-step',phase===2?'radius':'labels');
+    styleStep.textContent='0'+(phase+1);
+    styleTitle.textContent=phase===0?'왼쪽에서 편집 버튼 문구가 타이핑됩니다':phase===1?'완료 문구도 타이핑되며 오른쪽에 바로 반영됩니다':'모서리 슬라이더를 좌우로 움직이며 라이브로 확인합니다';
+    styleDesc.textContent=phase===0?'어드민에 글자가 입력되는 순간 스토어프론트 버튼 문구가 같이 바뀝니다.':phase===1?'편집 전/완료 버튼을 동시에 비교합니다.':'커서 없이 슬라이더 값으로 모서리 변화를 확인합니다.';
+    if(phase===0){
+      doneLabel.value='편집완료';
+      radius.value='8';
+      typeInto(editLabel,STYLE_EDIT_TEXT);
+    }else if(phase===1){
+      editLabel.value=STYLE_EDIT_TEXT;
+      radius.value='8';
+      typeInto(doneLabel,STYLE_DONE_TEXT);
+    }else{
+      clearStyleTyping();
+      editLabel.value=STYLE_EDIT_TEXT;
+      doneLabel.value=STYLE_DONE_TEXT;
+      syncPreview();
+    }
+  }
+  if(editLabel&&doneLabel&&radius&&preview){
+    [editLabel,doneLabel,radius].forEach(function(el){
+      el.addEventListener('focus',function(){styleFocused=true;clearStyleTyping()});
+      el.addEventListener('blur',function(){styleFocused=false;stylePhase=-1});
+      el.addEventListener('input',function(){syncPreview()});
+    });
+    renderStyle(0);
+    setInterval(function(){
+      if(!styleTour||!demoVisibility.get(styleTour)||styleFocused)return;
+      var cycle=Date.now()%12000;
+      if(cycle<4200)renderStyle(0);
+      else if(cycle<7800)renderStyle(1);
+      else{
+        if(stylePhase!==2)renderStyle(2);
+        var t=(cycle-7800)/4200;
+        var val=Math.round(4+Math.sin(t*Math.PI*2)*10+10);
+        radius.value=String(Math.max(0,Math.min(24,val)));
+        syncPreview();
+      }
+    },80);
+  }
+
+
+  // 05: 사용방법 짧은 가이드영상 (~7초, 분할·미리보기)
+  var howtoTour=document.getElementById('mbHowtoTour');
+  var howtoBtn=document.getElementById('mbHowtoBtn');
+  var howtoTitle=document.getElementById('mbHowtoTitle');
+  var howtoDrag=document.getElementById('mbHowtoDrag');
+  var howtoZone=document.getElementById('mbHowtoZone');
+  var howtoProduct=document.getElementById('mbHowtoProduct');
+  var howtoCanvas=document.getElementById('mbHowtoCanvas');
+  var howtoPointer=document.getElementById('mbHowtoPointer');
+  var howtoStep=document.getElementById('mbHowtoStep');
+  var howtoCapTitle=document.getElementById('mbHowtoCapTitle');
+  var howtoCapDesc=document.getElementById('mbHowtoCapDesc');
+  var howtoTip=document.getElementById('mbHowtoTip');
+  var howtoPhase=-1;
+  // 키링 이미지 기준 아크릴 사각면(볼체인 제외) — 800x800 분석값
+  var KEYRING_ZONE={l:0.26,t:0.33,w:0.48,h:0.48};
+  function placeHowtoPointer(on){
+    if(!howtoPointer||!howtoTour||!howtoBtn)return;
+    if(!on){howtoPointer.style.opacity='0';return;}
+    var host=howtoTour.querySelector('.mb-split-demo')||howtoTour;
+    var tr=host.getBoundingClientRect();
+    var br=howtoBtn.getBoundingClientRect();
+    howtoPointer.style.left=Math.round(br.left-tr.left+br.width*0.55)+'px';
+    howtoPointer.style.top=Math.round(br.top-tr.top+br.height*0.55)+'px';
+    howtoPointer.style.opacity='1';
+  }
+  function trackHowtoZone(expanded){
+    if(!howtoZone||!howtoCanvas)return;
+    var z=KEYRING_ZONE;
+    if(!expanded){
+      howtoZone.style.left=(z.l+z.w*0.42)*100+'%';
+      howtoZone.style.top=(z.t+z.h*0.42)*100+'%';
+      howtoZone.style.width=(z.w*0.16)*100+'%';
+      howtoZone.style.height=(z.h*0.16)*100+'%';
+      return;
+    }
+    // contain 배치된 상품 이미지 실제 사각에 맞춰 보정
+    if(howtoProduct&&howtoProduct.naturalWidth){
+      var cr=howtoCanvas.getBoundingClientRect();
+      var nw=howtoProduct.naturalWidth,nh=howtoProduct.naturalHeight;
+      var scale=Math.min(cr.width/nw,cr.height/nh);
+      var dw=nw*scale,dh=nh*scale;
+      var ox=(cr.width-dw)/2,oy=(cr.height-dh)/2;
+      howtoZone.style.left=((ox+z.l*dw)/cr.width*100)+'%';
+      howtoZone.style.top=((oy+z.t*dh)/cr.height*100)+'%';
+      howtoZone.style.width=((z.w*dw)/cr.width*100)+'%';
+      howtoZone.style.height=((z.h*dh)/cr.height*100)+'%';
+    }else{
+      howtoZone.style.left=(z.l*100)+'%';
+      howtoZone.style.top=(z.t*100)+'%';
+      howtoZone.style.width=(z.w*100)+'%';
+      howtoZone.style.height=(z.h*100)+'%';
+    }
+  }
+  function renderHowto(phase){
+    if(!howtoTour||phase===howtoPhase)return;
+    howtoPhase=phase;
+    if(howtoTitle)howtoTitle.classList.toggle('is-pulse',phase>=1);
+    if(howtoBtn)howtoBtn.classList.toggle('is-press',phase>=1);
+    if(howtoDrag)howtoDrag.classList.toggle('is-pulse',phase===2);
+    if(howtoZone)howtoZone.classList.toggle('is-pulse',phase===2);
+    if(phase===0){
+      howtoTour.setAttribute('data-step','idle');
+      placeHowtoPointer(true);
+      trackHowtoZone(false);
+      if(howtoStep)howtoStep.textContent='01';
+      if(howtoCapTitle)howtoCapTitle.textContent='사용방법 버튼을 누릅니다';
+      if(howtoCapDesc)howtoCapDesc.textContent='짧은 가이드영상이 시작되며 설정 화면이 부분 확대됩니다.';
+      if(howtoTip)howtoTip.textContent='고객이 이미지나 텍스트 등을 배치할 영역을 설정할 수 있어요';
+    }else if(phase===1){
+      howtoTour.setAttribute('data-step','guide');
+      placeHowtoPointer(false);
+      trackHowtoZone(false);
+      if(howtoStep)howtoStep.textContent='02';
+      if(howtoCapTitle)howtoCapTitle.textContent='왼쪽 설정이 부분 확대됩니다';
+      if(howtoCapDesc)howtoCapDesc.textContent='짧은 가이드영상이 치수·가이드 설정을 먼저 보여 줍니다.';
+      if(howtoTip)howtoTip.textContent='고객이 이미지나 텍스트 등을 배치할 영역을 설정할 수 있어요';
+    }else{
+      howtoTour.setAttribute('data-step','preview');
+      placeHowtoPointer(false);
+      trackHowtoZone(true);
+      if(howtoStep)howtoStep.textContent='03';
+      if(howtoCapTitle)howtoCapTitle.textContent='오른쪽 미리보기에 바로 반영됩니다';
+      if(howtoCapDesc)howtoCapDesc.textContent='분할 화면으로 설정과 미리보기를 함께 확인할 수 있습니다.';
+      if(howtoTip)howtoTip.textContent='이 버튼으로 영역을 직접 드래그하여 설정할 수 있어요.';
+    }
+  }
+  if(howtoTour){
+    trackHowtoZone(false);
+    if(howtoProduct){
+      if(howtoProduct.complete)trackHowtoZone(howtoPhase===2);
+      howtoProduct.addEventListener('load',function(){trackHowtoZone(howtoPhase===2)});
+    }
+    renderHowto(0);
+    setInterval(function(){
+      if(!howtoTour||!demoVisibility.get(howtoTour))return;
+      var cycle=Date.now()%8000;
+      var phase=cycle<1400?0:cycle<3800?1:2;
+      renderHowto(phase);
+      if(phase===0)placeHowtoPointer(true);
+      if(phase===2)trackHowtoZone(true);
+    },80);
+    window.addEventListener('resize',function(){
+      if(howtoPhase===0)placeHowtoPointer(true);
+      trackHowtoZone(howtoPhase===2);
+    });
+  }
+
+  // 카페24 iframe 부모에 높이 전달 → 스크롤 중첩 방지
+
+  // 06: 기능 스위치 ↔ 실시간 미리보기 (실제 편집기 아이콘 UI, ~7초)
+  var switchTour=document.getElementById('mbSwitchTour');
+  var switchPointer=document.getElementById('mbSwitchPointer');
+  var switchStep=document.getElementById('mbSwitchStep');
+  var switchCapTitle=document.getElementById('mbSwitchCapTitle');
+  var switchCapDesc=document.getElementById('mbSwitchCapDesc');
+  var switchPrevLabel=document.getElementById('mbSwitchPrevLabel');
+  var switchRail=document.getElementById('mbSwitchRail');
+  var SWITCH_KEYS=['text','diecut','image','postprocess'];
+  var SWITCH_META={
+    text:{name:'텍스트',on:'텍스트를 켜면 문자추가·폰트 버튼이 미리보기에 나타납니다.',off:'텍스트를 끄면 문자·폰트 버튼이 바로 사라집니다.'},
+    diecut:{name:'칼선',on:'칼선을 켜면 칼선·고리 버튼이 미리보기에 나타납니다.',off:'칼선을 끄면 칼선·고리 버튼이 바로 사라집니다.'},
+    image:{name:'이미지',on:'이미지를 켜면 이미지·AI 누끼·그림모음 버튼이 나타납니다.',off:'이미지를 끄면 이미지 관련 버튼이 바로 사라집니다.'},
+    postprocess:{name:'후가공',on:'후가공을 켜면 박·서명란·전사 버튼이 나타납니다.',off:'후가공을 끄면 박·서명란·전사 버튼이 바로 사라집니다.'}
+  };
+  var switchSig='';
+  function fillSwitchIcons(){
+    if(!switchRail||typeof ICONS==='undefined')return;
+    Array.prototype.forEach.call(switchRail.querySelectorAll('[data-icon]'),function(el){
+      var key=el.getAttribute('data-icon');
+      if(key&&ICONS[key])el.innerHTML=ICONS[key];
+    });
+  }
+  function placeSwitchPointer(key,on){
+    if(!switchPointer||!switchTour)return;
+    if(!on){switchPointer.style.opacity='0';return;}
+    var sw=switchTour.querySelector('.mb-switch[data-switch="'+key+'"]');
+    if(!sw){switchPointer.style.opacity='0';return;}
+    var host=switchTour.querySelector('.mb-split-demo')||switchTour;
+    var hr=host.getBoundingClientRect();
+    var br=sw.getBoundingClientRect();
+    switchPointer.style.left=Math.round(br.left-hr.left+br.width*0.55)+'px';
+    switchPointer.style.top=Math.round(br.top-hr.top+br.height*0.45)+'px';
+    switchPointer.style.opacity='1';
+  }
+  function scrollSwitchRailToGroup(key){
+    if(!switchRail)return;
+    var btns=switchRail.querySelectorAll('.mb-editor-icon-btn[data-group="'+key+'"]');
+    if(!btns.length)return;
+    var first=btns[0], last=btns[btns.length-1];
+    var left=first.offsetLeft;
+    var right=last.offsetLeft+Math.max(last.offsetWidth,46);
+    var view=switchRail.clientWidth;
+    var max=Math.max(0, switchRail.scrollWidth-view);
+    var target=Math.round(left-(view-(right-left))/2);
+    if(target<0)target=0;
+    if(target>max)target=max;
+    if(typeof switchRail.scrollTo==='function')switchRail.scrollTo({left:target,behavior:'smooth'});
+    else switchRail.scrollLeft=target;
+  }
+  function renderSwitchDemo(key,isOn){
+    if(!switchTour)return;
+    var sig=key+':'+(isOn?1:0);
+    if(sig===switchSig){
+      placeSwitchPointer(key,true);
+      scrollSwitchRailToGroup(key);
+      return;
+    }
+    switchSig=sig;
+    switchTour.setAttribute('data-key',key);
+    switchTour.setAttribute('data-on',isOn?'1':'0');
+    // 1) 포커스 그룹을 먼저 보이게 한 뒤 스크롤 (숨김 전에 위치 잡기)
+    SWITCH_KEYS.forEach(function(k){
+      var row=switchTour.querySelector('.mb-switch-row[data-key="'+k+'"]');
+      var sw=switchTour.querySelector('.mb-switch[data-switch="'+k+'"]');
+      var nodes=switchTour.querySelectorAll('[data-group="'+k+'"]');
+      if(k===key){
+        if(row)row.classList.add('is-focus');
+        if(sw)sw.classList.toggle('is-on',true);
+        Array.prototype.forEach.call(nodes,function(n){
+          n.classList.remove('is-off');
+          if(n.classList.contains('mb-editor-icon-btn')){
+            n.classList.add('is-on');
+            n.classList.add('is-pulse');
+          }
+        });
+      }else{
+        if(row)row.classList.remove('is-focus');
+        if(sw)sw.classList.add('is-on');
+        Array.prototype.forEach.call(nodes,function(n){
+          n.classList.remove('is-off');
+          if(n.classList.contains('mb-editor-icon-btn')){
+            n.classList.remove('is-on');
+            n.classList.remove('is-pulse');
+          }
+        });
+      }
+    });
+    scrollSwitchRailToGroup(key);
+    // 2) OFF면 스크롤 후 해당 그룹만 숨김
+    if(!isOn){
+      var focusNodes=switchTour.querySelectorAll('[data-group="'+key+'"]');
+      var swOff=switchTour.querySelector('.mb-switch[data-switch="'+key+'"]');
+      if(swOff)swOff.classList.remove('is-on');
+      requestAnimationFrame(function(){
+        Array.prototype.forEach.call(focusNodes,function(n){
+          n.classList.add('is-off');
+          if(n.classList.contains('mb-editor-icon-btn')){
+            n.classList.remove('is-on');
+            n.classList.remove('is-pulse');
+          }
+        });
+      });
+    }
+    var meta=SWITCH_META[key];
+    var idx=SWITCH_KEYS.indexOf(key)+1;
+    if(switchStep)switchStep.textContent=idx<10?'0'+idx:String(idx);
+    if(switchCapTitle)switchCapTitle.textContent=meta.name+' 스위치를 '+(isOn?'켭니다':'끕니다');
+    if(switchCapDesc)switchCapDesc.textContent=isOn?meta.on:meta.off;
+    if(switchPrevLabel)switchPrevLabel.textContent=meta.name+' '+(isOn?'ON':'OFF');
+    placeSwitchPointer(key,true);
+    setTimeout(function(){scrollSwitchRailToGroup(key)},120);
+  }
+  if(switchTour){
+    fillSwitchIcons();
+    renderSwitchDemo('text',true);
+    setInterval(function(){
+      if(!switchTour||!demoVisibility.get(switchTour))return;
+      var cycle=Date.now()%7600;
+      var slot=Math.floor(cycle/1900);
+      var key=SWITCH_KEYS[Math.max(0,Math.min(3,slot))];
+      var local=cycle%1900;
+      renderSwitchDemo(key, local<950);
+    },80);
+    window.addEventListener('resize',function(){
+      var k=switchTour.getAttribute('data-key')||'text';
+      placeSwitchPointer(k,true);
+      scrollSwitchRailToGroup(k);
+    });
+  }
+
+  // 내용 실제 끝(마지막 요소 bottom) 기준으로 부모 iframe 높이 전달
+  var _mbLastEmbedH=0;
+  function measureContentEnd(){
+    var root=document.getElementById('mbPdRoot')||document.body;
+    var rootTop=root.getBoundingClientRect().top;
+    var maxBottom=root.getBoundingClientRect().bottom;
+    // footer / 마지막 섹션까지 포함
+    var nodes=root.querySelectorAll('.mb-note,.mb-final,.mb-sec,.mb-flow-card,footer,main > *:last-child');
+    for(var i=0;i<nodes.length;i++){
+      var r=nodes[i].getBoundingClientRect();
+      if(r.bottom>maxBottom)maxBottom=r.bottom;
+    }
+    // 이미지 로드 후 늘어난 영역도 포함
+    var imgs=root.querySelectorAll('img');
+    for(var j=0;j<imgs.length;j++){
+      var ir=imgs[j].getBoundingClientRect();
+      if(ir.bottom>maxBottom)maxBottom=ir.bottom;
+    }
+    var h=Math.ceil(maxBottom-rootTop);
+    var scrollH=Math.ceil(Math.max(root.scrollHeight||0,document.documentElement.scrollHeight||0,document.body.scrollHeight||0));
+    return Math.max(h,scrollH)+12;
+  }
+  function postEmbedHeight(){
+    var h=measureContentEnd();
+    if(!h||h<400)return;
+    if(Math.abs(h-_mbLastEmbedH)<2)return;
+    _mbLastEmbedH=h;
+    // 같은 origin iframe이면 직접 조절
+    try{
+      if(window.frameElement){
+        window.frameElement.style.height=h+'px';
+        window.frameElement.setAttribute('height',String(h));
+      }
+    }catch(e0){}
+    if(window.parent===window)return;
+    try{window.parent.postMessage({type:'mb-sales-detail-height',height:h},'*')}catch(err){}
+  }
+  function bindEmbedHeight(){
+    postEmbedHeight();
+    window.addEventListener('load',postEmbedHeight);
+    window.addEventListener('resize',postEmbedHeight);
+    if(document.fonts&&document.fonts.ready){
+      document.fonts.ready.then(function(){postEmbedHeight()}).catch(function(){});
+    }
+    var root=document.getElementById('mbPdRoot')||document.body;
+    if(window.ResizeObserver){
+      try{new ResizeObserver(postEmbedHeight).observe(root)}catch(e1){}
+    }
+    root.querySelectorAll('img').forEach(function(img){
+      if(!img.complete)img.addEventListener('load',postEmbedHeight,{once:true});
+    });
+    setInterval(postEmbedHeight,1000);
+    // 초기 페인트 이후 한 번 더
+    setTimeout(postEmbedHeight,300);
+    setTimeout(postEmbedHeight,1200);
+    setTimeout(postEmbedHeight,2500);
+  }
+  bindEmbedHeight();
+})();
+</script>
+</body>
+</html>

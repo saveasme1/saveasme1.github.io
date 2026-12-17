@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="누구나 최신화된 무료 폰트를 사용할 수 있도록 직접 기획하고 개발한 무료 폰트 라이브러리">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>무료 폰트 라이브러리 — Kyudong Kim</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/font-library/case.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-page="case">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="../index.html" aria-label="Kyudong Kim 홈"><img src="../assets/mark.svg" width="38" height="38" alt=""><span>Kyudong Kim<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴 <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴"><a href="../index.html#work" aria-current="page">작업물</a><a href="../index.html#about">소개</a><a href="../index.html#career">경력</a><a class="nav-contact" href="../index.html#contact">Contact ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero wrap" aria-labelledby="case-title">
+      <a class="back-link" href="../index.html#work">← 작업물 목록</a>
+      <div class="case-hero-grid">
+        <div class="case-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> PROJECT 04 / FONT RESOURCE</p>
+          <h1 id="case-title">누구나 최신화된<br>무료 폰트를<br>사용할 수 있도록<span class="accent">,</span></h1>
+          <p class="font-hero-subtitle">자동으로 업데이트되는 무료 폰트 라이브러리</p>
+          <p class="case-summary">디자인과 인쇄 작업에 필요한 무료 폰트를 한곳에서 찾고, 사용 조건까지 쉽게 확인할 수 있도록 직접 기획하고 개발했습니다. PC와 모바일에서 폰트 이름을 검색하고 문구를 입력해 비교할 수 있습니다.</p>
+          <dl class="case-meta"><div><dt>담당 업무</dt><dd>기획 · 디자인 · 개발</dd></div><div><dt>화면 구성</dt><dd>PC · 모바일</dd></div><div><dt>구현 환경</dt><dd>Node.js · VPS</dd></div></dl>
+          <div class="case-actions"><a class="button-primary" href="#screens">실제 서비스 화면 보기 ↓</a><a class="text-link" href="#architecture">서버 연결 구조 보기 ↓</a></div>
+        </div>
+        <div class="font-project-art" aria-label="실제 폰트 라이브러리 PC와 모바일 화면">
+          <div class="font-art-top"><span>FONT LIBRARY</span><span>PC · MOBILE</span></div>
+          <div class="font-art-window"><div class="font-browser-bar"><i></i><i></i><i></i></div><img src="../assets/font-library/actual-desktop.jpg" alt="검색과 서체별 미리보기가 있는 PC 화면"></div>
+          <div class="font-art-phone"><img src="../assets/font-library/actual-mobile.jpg" alt="두 열로 표시된 모바일 서체 화면"></div>
+        </div>
+      </div>
+    </section>
+    <section id="architecture" class="font-architecture section-pad" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> 01 / PURPOSE &amp; SYSTEM</p>
+        <h2 class="case-section-title" id="architecture-title">필요한 무료 폰트를 한곳에서 찾도록</h2>
+        <p class="case-text">디자인 작업을 할 때마다 여러 사이트를 돌아다니며 폰트와 사용 조건을 찾는 번거로움을 줄이고 싶었습니다. Google Fonts의 목록을 자동으로 갱신하고, 직접 관리하는 폰트도 함께 보여 주도록 VPS에 폰트 서버를 만들었습니다.</p>
+        <div class="font-system" aria-label="폰트 데이터 연결 구조">
+          <div class="font-system-sources">
+            <div class="font-system-box"><span>01 / EXTERNAL</span><h3>Google Fonts API</h3><p>새 폰트 목록과 이름 · 분류</p></div>
+            <div class="font-system-box"><span>02 / RESOURCE</span><h3>직접 관리하는 폰트</h3><p>VPS에 보관한 파일과 사용 정보</p></div>
+          </div>
+          <span class="font-system-arrow" aria-hidden="true">→</span>
+          <div class="font-system-box font-system-server"><span>03 / VPS SERVER</span><h3>직접 만든 폰트 서버</h3><p>목록 자동 갱신 · 파일 제공</p><code>GET /api/fonts</code><code>GET /fonts/files/…</code></div>
+          <span class="font-system-arrow" aria-hidden="true">→</span>
+          <div class="font-system-box font-system-ui"><span>04 / WEB UI</span><h3>무료 폰트 라이브러리</h3><p>검색 · 분류 · 미리보기</p><p>PC · 모바일 화면</p></div>
+        </div>
+        <p class="font-system-note">Google Fonts API에서 새 목록을 가져옵니다. 화면의 Google 폰트는 CSS 기능으로 불러오고, 직접 관리하는 폰트 파일은 VPS에서 제공합니다.</p>
+      </div>
+    </section>
+    <section id="screens" class="wrap section-pad" aria-labelledby="screens-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> 02 / RESPONSIVE SCREENS</p>
+      <h2 class="case-section-title" id="screens-title">PC와 모바일에서 폰트 찾기</h2>
+      <p class="case-text">PC에서는 네 열, 모바일에서는 두 열로 폰트 카드를 보여 줍니다. 두 화면에서 폰트를 검색하고 분류하거나, 문구를 입력해 글자 모양을 비교할 수 있습니다.</p>
+      <div class="font-screen-layout">
+          <figure class="font-screen-desktop"><div class="font-browser-bar"><i></i><i></i><i></i><span>PC 화면</span></div><img src="../assets/font-library/actual-desktop.jpg" alt="PC 화면에서 네 열 두 행으로 표시된 서체 카드와 미리보기" loading="lazy"><figcaption>PC / 4열 · 2행 서체 비교</figcaption></figure>
+          <figure class="font-screen-mobile"><div class="font-mobile-frame"><img src="../assets/font-library/actual-mobile.jpg" alt="세로형 모바일 화면에서 두 열로 표시된 서체 카드" loading="lazy"></div><figcaption>모바일 / 세로 화면 · 2열 목록</figcaption></figure>
+      </div>
+      <p class="font-screen-note">실제 서비스에서 한글 필터와 카드별 미리보기를 사용해 캡처했습니다. 쇼핑몰 메뉴와 브랜드 영역, 반복 기본 문구는 제외했습니다.</p>
+    </section>
+    <section class="font-features section-pad" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> 03 / RESOURCE LIBRARY</p>
+        <h2 class="case-section-title" id="features-title">무료 폰트를 찾고 사용하는 기능</h2>
+        <div class="font-feature-grid">
+          <article><span>01 / CATALOG</span><h3>한곳에 모은 폰트</h3><p>Google Fonts와 직접 관리하는 폰트를 한 목록에 모아 이름과 종류를 쉽게 확인할 수 있습니다.</p></article>
+          <article><span>02 / PREVIEW</span><h3>문구 미리보기</h3><p>한글이나 영문 문장을 입력하면 각 폰트로 글자가 바로 바뀌어 작업에 어울리는 모양을 비교할 수 있습니다.</p></article>
+          <article><span>03 / DISCOVERY</span><h3>검색과 분류</h3><p>이름으로 검색하거나 한글·고딕·명조·손글씨·디스플레이·영문으로 골라 보고, 최신순이나 이름순으로 정렬할 수 있습니다.</p></article>
+          <article><span>04 / LICENSE</span><h3>사용 조건 확인</h3><p>만든 사람과 라이선스, 인쇄·웹사이트·영상 등에 쓸 수 있는지 확인하고 다운로드나 공식 페이지로 이동할 수 있습니다.</p></article>
+        </div>
+      </div>
+    </section>
+    <div class="case-end wrap"><a class="case-return" href="../index.html#work">← 작업물 목록으로</a></div>
+  </main>
+  <footer class="contact-section section-pad"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CONTACT</p><div class="contact-row"><h2>Contact<span>.</span></h2><div class="contact-links"><a class="contact-email" href="mailto:atoz0802@naver.com">atoz0802@naver.com ↗</a><a class="contact-email" href="tel:01065510288">010-6551-0288</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> Kyudong Kim</span><a href="../index.html">홈으로 ↗</a></div></div></footer>
+</body>
+</html>

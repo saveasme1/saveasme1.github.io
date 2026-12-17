@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="굿즈샵 운영자를 위한 카페24 주문제작 상품 디자인 편집기 MakerBridge 개인 개발 사례">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>MakerBridge — Kyudong Kim</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/makerbridge/case.css">
+  <script src="../site.js" defer></script>
+</head>
+<body data-page="case">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="../index.html" aria-label="Kyudong Kim 홈"><img src="../assets/mark.svg" width="38" height="38" alt=""><span>Kyudong Kim<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴 <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html#work" aria-current="page">작업물</a><a href="../index.html#about">소개</a><a href="../index.html#career">경력</a><a class="nav-contact" href="../index.html#contact">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="case-hero wrap" aria-labelledby="case-title">
+      <a class="back-link" href="../index.html#work">← 작업물 목록</a>
+      <div class="case-hero-grid">
+        <div class="case-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> PROJECT 03 / COMMERCE SAAS</p>
+          <h1 id="case-title">MakerBridge<span class="accent">.</span></h1>
+          <p class="case-summary"><strong>굿즈샵 운영자를 위한 주문제작 상품 디자인 편집기</strong>입니다. 포토카드·스티커·아크릴 키링 등을 판매할 때 고객이 카페24 상품 페이지에서 직접 디자인하고, 사장님은 주문별 디자인과 제작 옵션을 확인할 수 있도록 기획하고 개발했습니다.</p>
+          <dl class="case-meta">
+            <div><dt>수행 형태</dt><dd>개인 프리랜서 개발</dd></div>
+            <div><dt>담당 업무</dt><dd>기획 · 디자인 · 개발</dd></div>
+            <div><dt>적용 환경</dt><dd>카페24 · 웹 서비스</dd></div>
+          </dl>
+          <div class="case-actions"><a class="button-primary" href="#screens">서비스 화면 보기 ↓</a><a class="text-link" href="../assets/makerbridge/detail/index.html">카페24 상세페이지 ↗</a></div>
+        </div>
+        <div class="mb-case-identity" aria-label="MakerBridge 프로젝트 로고">
+          <div class="mb-identity-top"><span>MAKERBRIDGE</span><span>PROJECT LOGO</span></div>
+          <div class="mb-identity-logo"><span class="mb-symbol-frame"><img src="../assets/makerbridge/mb-symbol.png" alt="MakerBridge 심볼"></span></div>
+          <div class="mb-identity-bottom"><strong>MakerBridge</strong><span>Goods shop editor</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="mb-flow-section section-pad" aria-labelledby="flow-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow-line"></span> 01 / DEVELOPMENT PURPOSE</p>
+        <h2 class="case-section-title" id="flow-title">굿즈 주문제작의 반복 작업을 줄이기 위해</h2>
+        <p class="case-text">고객마다 사진과 문구가 다른 굿즈는 시안을 주고받고 파일을 주문과 맞추는 일이 반복됩니다. MakerBridge는 고객이 상품 페이지에서 편집을 마치고, 운영자가 상품 규격과 저장된 디자인을 주문에 맞춰 확인하도록 이 과정을 연결합니다.</p>
+        <ol class="mb-flow-list">
+          <li><span>01</span><h3>상품 연결</h3><p>카페24 상품에 편집 영역과 후가공 옵션을 설정합니다.</p></li>
+          <li><span>02</span><h3>고객 편집</h3><p>상품 상세에서 이미지와 텍스트를 배치하고 칼선을 확인합니다.</p></li>
+          <li><span>03</span><h3>저장·주문</h3><p>완성한 디자인을 저장하고 주문 옵션과 연결합니다.</p></li>
+          <li><span>04</span><h3>제작 확인</h3><p>관리자 화면에서 주문별 디자인과 제작 정보를 확인합니다.</p></li>
+        </ol>
+        <div class="mb-stack"><strong>구현 환경</strong><div class="tags"><span>HTML · CSS · JavaScript</span><span>Node.js · Express</span><span>MySQL</span><span>카페24 OAuth · Webhook</span></div></div>
+      </div>
+    </section>
+    <section id="screens" class="wrap section-pad" aria-labelledby="screens-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> 02 / PRODUCT SCREENS</p>
+      <h2 class="case-section-title" id="screens-title">고객 편집기와 운영 화면</h2>
+      <p class="case-text">상품 연결부터 고객의 편집, 제작 정보 확인까지 화면별로 살펴봅니다. 기능 안내 예시에는 편집 결과를 보여 주기 위한 시뮬레이션이 포함됩니다.</p>
+      <div class="mb-feature-list">
+        <article class="mb-feature-row">
+          <div class="mb-feature-copy"><span>01 / STOREFRONT</span><h3>상품 상세에서 편집 시작</h3><p>사장님이 주문제작 상품을 연결하면 해당 상품 상세에 ‘편집하기’ 버튼을 표시합니다. 고객은 쇼핑몰에서 상품을 살펴보다가 바로 편집기를 열 수 있습니다.</p></div>
+          <figure><img src="../assets/makerbridge/product.webp" alt="카페24 상품 상세의 편집하기 버튼" loading="lazy"><figcaption>카페24 상품 상세 화면</figcaption></figure>
+        </article>
+        <article class="mb-feature-row">
+          <div class="mb-feature-copy"><span>02 / EDITOR</span><h3>상품 규격에 맞춘 작업 공간</h3><p>상품별 치수와 안전 영역을 캔버스에 표시합니다. 고객은 요소를 선택하고 이동하며 정렬, 반전, 레이어 순서와 되돌리기를 사용할 수 있습니다.</p></div>
+          <figure><img src="../assets/makerbridge/editor-full.webp" alt="작업 영역과 텍스트·이미지·칼선 도구가 보이는 편집기" loading="lazy"><figcaption>고객 편집기 화면</figcaption></figure>
+        </article>
+        <article class="mb-feature-row">
+          <div class="mb-feature-copy"><span>03 / CONTENT TOOLS</span><h3>사진과 문구로 디자인 구성</h3><p>문자 추가와 폰트·크기 조절, 이미지 배치, 그림모음을 제공합니다. AI 누끼 기능은 이미지의 배경을 제거해 상품 디자인에 활용하도록 돕습니다.</p></div>
+          <div class="mb-feature-pair"><figure><img src="../assets/makerbridge/text-guide.webp" alt="문자 추가와 폰트 설정 안내 예시" loading="lazy"><figcaption>문자 도구 안내 예시</figcaption></figure><figure><img src="../assets/makerbridge/ai-guide.webp" alt="AI 배경 제거 전후 안내 예시" loading="lazy"><figcaption>AI 누끼 안내 예시</figcaption></figure></div>
+        </article>
+        <article class="mb-feature-row">
+          <div class="mb-feature-copy"><span>04 / PRODUCTION OPTIONS</span><h3>칼선과 후가공 설정</h3><p>아크릴 키링처럼 재단이 필요한 상품은 윤곽과 바깥 여백, 고리 영역을 설정합니다. 상품에 따라 금·은·동박, 서명란, 전사 옵션을 편집에 반영합니다.</p></div>
+          <div class="mb-feature-pair"><figure><img src="../assets/makerbridge/outside-guide.webp" alt="칼선 바깥 여백 안내 예시" loading="lazy"><figcaption>칼선 여백 안내 예시</figcaption></figure><figure><img src="../assets/makerbridge/foil-guide.webp" alt="금박 은박 동박 적용 안내 예시" loading="lazy"><figcaption>박 후가공 안내 예시</figcaption></figure></div>
+        </article>
+        <article class="mb-feature-row">
+          <div class="mb-feature-copy"><span>05 / SELLER SETTINGS</span><h3>사장님용 상품 설정</h3><p>카페24 상품에 편집 템플릿을 연결하고 작업 영역의 치수, 칼선, 후가공을 관리합니다. 상품마다 필요한 도구를 설정할 수 있습니다.</p></div>
+          <figure><img src="../assets/makerbridge/templates.webp" alt="상품별 작업 영역과 칼선, 후가공 설정 목록" loading="lazy"><figcaption>판매자 상품 관리 화면</figcaption></figure>
+        </article>
+        <article class="mb-feature-row">
+          <div class="mb-feature-copy"><span>06 / ORDER HANDOFF</span><h3>저장한 디자인을 주문과 연결</h3><p>고객이 디자인을 저장하면 주문에 연결된 디자인과 선택 옵션을 제작현황에서 확인합니다. 운영자는 주문별 제작 정보를 살펴보고 출력 준비에 활용할 수 있습니다.</p></div>
+          <figure><img src="../assets/makerbridge/order-guide.webp" alt="고객 편집과 판매자 제작현황 연결 안내 예시" loading="lazy"><figcaption>주문 연결 안내 예시</figcaption></figure>
+        </article>
+      </div>
+    </section>
+    <section class="mb-detail-section section-pad" aria-labelledby="detail-title">
+      <div class="wrap mb-detail-promo">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> 03 / APP STORE DETAIL</p><h2 class="case-section-title" id="detail-title">카페24 앱 소개 페이지</h2><p class="case-text">판매자를 위한 앱 소개, 주요 기능과 사용 흐름을 인터랙티브 상세페이지로 구성했습니다.</p><a class="button-primary" href="../assets/makerbridge/detail/index.html">상세페이지 미리보기 ↗</a></div>
+        <div class="mb-detail-cover"><img src="../assets/makerbridge/detail-cover.webp" alt="MakerBridge 앱 소개 상세페이지 화면" loading="lazy"></div>
+      </div>
+    </section>
+    <div class="case-end wrap"><a class="case-return" href="../index.html#work">← 작업물 목록으로</a></div>
+  </main>
+  <footer class="contact-section section-pad"><div class="wrap"><p class="eyebrow"><span class="eyebrow-line"></span> CONTACT</p><div class="contact-row"><h2>Contact<span>.</span></h2><div class="contact-links"><a class="contact-email" href="mailto:atoz0802@naver.com">atoz0802@naver.com ↗</a><a class="contact-email" href="tel:01065510288">010-6551-0288</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> Kyudong Kim</span><a href="../index.html">홈으로 ↗</a></div></div></footer>
+</body>
+</html>
